@@ -1,50 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: (nessuna) → 1.0.0
+Principi aggiunti: tutti (nessuno → 5 principi best practice Kotlin/Ktor CRUD)
+Sezioni aggiunte: Requisiti Tecnologici, Flusso di Sviluppo
+Template verificati: .specify/templates/plan-template.md (✅), .specify/templates/spec-template.md (✅), .specify/templates/tasks-template.md (✅)
+TODO: RATIFICATION_DATE da definire (campo lasciato come TODO)
+-->
+
+# Kotlin CRUD API Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Kotlin Idiomatico
+Il codice DEVE seguire le convenzioni ufficiali di stile Kotlin (https://kotlinlang.org/docs/coding-conventions.html). 
+L'uso di funzioni di estensione, data class, null safety e costrutti idiomatici è OBBLIGATORIO dove applicabile. 
+**Razionale**: Garantisce leggibilità, manutenibilità e coerenza tra progetti.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Architettura Ktor Pulita
+La struttura del progetto DEVE separare routing, servizi, modelli e repository. 
+Ogni livello ha responsabilità chiare e nessuna logica di business va inserita nei controller/routing. 
+**Razionale**: Favorisce testabilità, riuso e scalabilità.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First e Copertura
+Ogni endpoint CRUD DEVE essere coperto da test unitari e di integrazione. 
+I test DEVONO essere scritti PRIMA dell'implementazione (TDD raccomandato). 
+**Razionale**: Riduce regressioni e garantisce qualità continua.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Gestione Errori e Logging
+La gestione delle eccezioni DEVE essere centralizzata. 
+Il logging DEVE essere strutturato e includere informazioni utili per il debug. 
+**Razionale**: Migliora la diagnosi dei problemi e la sicurezza.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Documentazione e Semplicità
+Ogni endpoint DEVE essere documentato tramite KDoc e OpenAPI. 
+Il codice DEVE evitare overengineering e privilegiare soluzioni semplici e chiare. 
+**Razionale**: Facilita onboarding, interoperabilità e manutenzione.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Requisiti Tecnologici
+- Linguaggio: Kotlin (ultima LTS supportata)
+- Framework: Ktor
+- Testing: Kotest o JUnit
+- Logging: SLF4J o equivalente
+- Documentazione API: OpenAPI (Swagger)
+- Versionamento: SemVer per API e codice
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Flusso di Sviluppo
+- Ogni modifica DEVE essere sottoposta a code review.
+- CI obbligatoria: lint, test, build.
+- Merge consentito SOLO se tutti i principi sono rispettati.
+- Violazioni DEVONO essere documentate e giustificate nel piano di implementazione.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- La costituzione ha priorità su ogni altra pratica di sviluppo.
+- Ogni modifica DEVE essere proposta tramite pull request e approvata da almeno un revisore.
+- Ogni modifica DEVE aggiornare la versione secondo SemVer:
+  - MAJOR: Cambiamenti incompatibili o rimozione/riformulazione di principi.
+  - MINOR: Aggiunta/espansione di principi o sezioni.
+  - PATCH: Chiarimenti, correzioni di refusi, miglioramenti non semantici.
+- La compliance review DEVE essere effettuata almeno una volta per release.
+- Data di ratifica originale: TODO(RATIFICATION_DATE): Data da definire.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last Amended**: 2026-01-22

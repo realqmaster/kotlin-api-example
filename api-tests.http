@@ -1,0 +1,66 @@
+### Create User
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "dayOfBirth": "1990-01-15"
+}
+
+### Get User by ID
+GET http://localhost:8080/users/1
+
+### Get All Users
+GET http://localhost:8080/users
+
+### Search Users by First Name
+GET http://localhost:8080/users?firstName=John
+
+### Search Users by Last Name
+GET http://localhost:8080/users?lastName=Doe
+
+### Combined Search
+GET http://localhost:8080/users?firstName=John&lastName=Doe
+
+### Update User
+PUT http://localhost:8080/users/1
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "dayOfBirth": "1990-01-15"
+}
+
+### Delete User
+DELETE http://localhost:8080/users/1
+
+### Get Swagger UI
+GET http://localhost:8080/swagger
+
+### Get OpenAPI Spec
+GET http://localhost:8080/openapi
+
+### Error Case - Invalid User
+GET http://localhost:8080/users/999
+
+### Error Case - Validation Error
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Doe",
+  "dayOfBirth": "1990-01-15"
+}
+
+### Error Case - Future Date
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "dayOfBirth": "2030-01-15"
+}

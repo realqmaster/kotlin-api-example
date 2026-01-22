@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+*.hprof
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# VS Code
+.vscode/
+
+# Kotlin
+*.class
+*.jar
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test reports
+*.exec
+jacoco/
+
+# Application logs
+logs/
+*.log.*
+
+# Temporary marker files
+.gitkeep
+
