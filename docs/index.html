@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>User CRUD API</title>
+  <title>User & Role API</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta charset="UTF-8" />
@@ -689,10 +689,24 @@
   <script>
     // Script section to load models into a JS Var
     var defs = {}
-            defs["CreateUserRequest"] = {
-  "required" : [ "dayOfBirth", "firstName", "lastName" ],
+            defs["AssignRoleRequest"] = {
+  "required" : [ "roleName" ],
   "type" : "object",
   "properties" : {
+    "roleName" : {
+      "type" : "string",
+      "example" : "admin"
+    }
+  }
+};
+            defs["CreateUserRequest"] = {
+  "required" : [ "code", "dayOfBirth", "firstName", "lastName" ],
+  "type" : "object",
+  "properties" : {
+    "code" : {
+      "type" : "string",
+      "example" : "USR001"
+    },
     "firstName" : {
       "maxLength" : 100,
       "minLength" : 1,
@@ -731,9 +745,13 @@
   }
 };
             defs["UpdateUserRequest"] = {
-  "required" : [ "dayOfBirth", "firstName", "lastName" ],
+  "required" : [ "code", "dayOfBirth", "firstName", "lastName" ],
   "type" : "object",
   "properties" : {
+    "code" : {
+      "type" : "string",
+      "example" : "USR001"
+    },
     "firstName" : {
       "maxLength" : 100,
       "minLength" : 1,
@@ -761,6 +779,10 @@
       "format" : "int64",
       "example" : 1
     },
+    "code" : {
+      "type" : "string",
+      "example" : "USR001"
+    },
     "firstName" : {
       "type" : "string",
       "example" : "John"
@@ -786,6 +808,22 @@
     }
   }
 };
+            defs["UserRolesResponse"] = {
+  "type" : "object",
+  "properties" : {
+    "userCode" : {
+      "type" : "string",
+      "example" : "USR001"
+    },
+    "roles" : {
+      "type" : "array",
+      "example" : [ "admin", "user" ],
+      "items" : {
+        "type" : "string"
+      }
+    }
+  }
+};
   </script>
 
   <div class="container-fluid">
@@ -802,6 +840,32 @@
             -->
             <li class="nav-fixed nav-header active" data-group="_"><a href="#api-_">API Summary</a></li>
 
+                  <li class="nav-header" data-group="Demo"><a href="#api-Demo">API Methods - Demo</a></li>
+                    <li data-group="Demo" data-name="adminDashboard" class="">
+                      <a href="#api-Demo-adminDashboard">adminDashboard</a>
+                    </li>
+                    <li data-group="Demo" data-name="managementConsole" class="">
+                      <a href="#api-Demo-managementConsole">managementConsole</a>
+                    </li>
+                    <li data-group="Demo" data-name="moderatorPanel" class="">
+                      <a href="#api-Demo-moderatorPanel">moderatorPanel</a>
+                    </li>
+                    <li data-group="Demo" data-name="publicInfo" class="">
+                      <a href="#api-Demo-publicInfo">publicInfo</a>
+                    </li>
+                    <li data-group="Demo" data-name="userProfile" class="">
+                      <a href="#api-Demo-userProfile">userProfile</a>
+                    </li>
+                  <li class="nav-header" data-group="Roles"><a href="#api-Roles">API Methods - Roles</a></li>
+                    <li data-group="Roles" data-name="assignRole" class="">
+                      <a href="#api-Roles-assignRole">assignRole</a>
+                    </li>
+                    <li data-group="Roles" data-name="getUserRoles" class="">
+                      <a href="#api-Roles-getUserRoles">getUserRoles</a>
+                    </li>
+                    <li data-group="Roles" data-name="removeRole" class="">
+                      <a href="#api-Roles-removeRole">removeRole</a>
+                    </li>
                   <li class="nav-header" data-group="Users"><a href="#api-Users">API Methods - Users</a></li>
                     <li data-group="Users" data-name="createUser" class="">
                       <a href="#api-Users-createUser">createUser</a>
@@ -824,31 +888,2874 @@
       <div id="content">
         <div id="project">
           <div class="pull-left">
-            <h1>User CRUD API</h1>
+            <h1>User & Role API</h1>
           </div>
           <div class="clearfix"></div>
         </div>
         <div id="header">
           <div id="api-_">
             <h2 id="welcome-to-apidoc">API and SDK Documentation</h2>
-              <div class="app-desc">Version: 1.0.0</div>
+              <div class="app-desc">Version: 1.1.0</div>
             <hr>
-            <div>REST API for managing User entities with CRUD operations</div>
+            <div>REST API per la gestione di utenti, ruoli e demo RBAC</div>
           </div>
         </div>
         <div id="sections">
+                <section id="api-Demo">
+                  <h1>Demo</h1>
+                    <div id="api-Demo-adminDashboard">
+                      <article id="api-Demo-adminDashboard-0" data-group="User" data-name="adminDashboard" data-version="0">
+                        <div class="pull-left">
+                          <h1>adminDashboard</h1>
+                          <p>Dashboard admin</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Accessibile solo con ruolo &#x27;admin&#x27;</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/demo/admin</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Demo-adminDashboard-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Demo-adminDashboard-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Demo-adminDashboard-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Demo-adminDashboard-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Demo-adminDashboard-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X GET\
+-H "Accept: application/json"\
+"http://localhost:8080/demo/admin"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Demo-adminDashboard-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.DemoApi;
+
+import java.io.File;
+import java.util.*;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.adminDashboard();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#adminDashboard");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Demo-adminDashboard-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.DemoApi;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.adminDashboard();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#adminDashboard");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Demo-adminDashboard-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Demo-adminDashboard-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">
+DemoApi *apiInstance = [[DemoApi alloc] init];
+
+// Dashboard admin
+[apiInstance adminDashboardWithCompletionHandler: 
+              ^(Object output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-adminDashboard-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.DemoApi()
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.adminDashboard(callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Demo-adminDashboard-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Demo-adminDashboard-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class adminDashboardExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new DemoApi();
+
+            try
+            {
+                // Dashboard admin
+                Object result = apiInstance.adminDashboard();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling DemoApi.adminDashboard: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-adminDashboard-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiDemoApi();
+
+try {
+    $result = $api_instance->adminDashboard();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DemoApi->adminDashboard: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-adminDashboard-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::DemoApi;
+
+my $api_instance = WWW::SwaggerClient::DemoApi->new();
+
+eval { 
+    my $result = $api_instance->adminDashboard();
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling DemoApi->adminDashboard: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-adminDashboard-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.DemoApi()
+
+try: 
+    # Dashboard admin
+    api_response = api_instance.admin_dashboard()
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling DemoApi->adminDashboard: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 200 - Accesso admin </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-adminDashboard-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-adminDashboard-200-schema">
+                                  <div id='responses-adminDashboard-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Accesso admin",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "access" : {
+            "type" : "string"
+          },
+          "userCode" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-adminDashboard-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-adminDashboard-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-adminDashboard-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 401 - Non autenticato o ruolo mancante </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-adminDashboard-401-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-adminDashboard-401-schema">
+                                  <div id='responses-adminDashboard-401-schema-401' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Non autenticato o ruolo mancante",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-adminDashboard-401-schema-data').val(stringify(schema));
+                                        var result = $('#responses-adminDashboard-401-schema-401');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-adminDashboard-401-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                    <div id="api-Demo-managementConsole">
+                      <article id="api-Demo-managementConsole-0" data-group="User" data-name="managementConsole" data-version="0">
+                        <div class="pull-left">
+                          <h1>managementConsole</h1>
+                          <p>Console di management</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Accessibile con ruolo &#x27;admin&#x27; o &#x27;moderator&#x27;</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/demo/management</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Demo-managementConsole-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Demo-managementConsole-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Demo-managementConsole-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Demo-managementConsole-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Demo-managementConsole-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Demo-managementConsole-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Demo-managementConsole-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Demo-managementConsole-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Demo-managementConsole-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Demo-managementConsole-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Demo-managementConsole-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Demo-managementConsole-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X GET\
+-H "Accept: application/json"\
+"http://localhost:8080/demo/management"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Demo-managementConsole-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.DemoApi;
+
+import java.io.File;
+import java.util.*;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.managementConsole();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#managementConsole");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Demo-managementConsole-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.DemoApi;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.managementConsole();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#managementConsole");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Demo-managementConsole-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Demo-managementConsole-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">
+DemoApi *apiInstance = [[DemoApi alloc] init];
+
+// Console di management
+[apiInstance managementConsoleWithCompletionHandler: 
+              ^(Object output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-managementConsole-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.DemoApi()
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.managementConsole(callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Demo-managementConsole-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Demo-managementConsole-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class managementConsoleExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new DemoApi();
+
+            try
+            {
+                // Console di management
+                Object result = apiInstance.managementConsole();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling DemoApi.managementConsole: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-managementConsole-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiDemoApi();
+
+try {
+    $result = $api_instance->managementConsole();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DemoApi->managementConsole: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-managementConsole-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::DemoApi;
+
+my $api_instance = WWW::SwaggerClient::DemoApi->new();
+
+eval { 
+    my $result = $api_instance->managementConsole();
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling DemoApi->managementConsole: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-managementConsole-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.DemoApi()
+
+try: 
+    # Console di management
+    api_response = api_instance.management_console()
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling DemoApi->managementConsole: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 200 - Accesso management </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-managementConsole-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-managementConsole-200-schema">
+                                  <div id='responses-managementConsole-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Accesso management",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "access" : {
+            "type" : "string"
+          },
+          "userCode" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-managementConsole-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-managementConsole-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-managementConsole-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 401 - Non autenticato o ruolo mancante </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-managementConsole-401-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-managementConsole-401-schema">
+                                  <div id='responses-managementConsole-401-schema-401' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Non autenticato o ruolo mancante",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-managementConsole-401-schema-data').val(stringify(schema));
+                                        var result = $('#responses-managementConsole-401-schema-401');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-managementConsole-401-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                    <div id="api-Demo-moderatorPanel">
+                      <article id="api-Demo-moderatorPanel-0" data-group="User" data-name="moderatorPanel" data-version="0">
+                        <div class="pull-left">
+                          <h1>moderatorPanel</h1>
+                          <p>Pannello moderatore</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Accessibile solo con ruolo &#x27;moderator&#x27;</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/demo/moderator</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Demo-moderatorPanel-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Demo-moderatorPanel-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Demo-moderatorPanel-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Demo-moderatorPanel-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Demo-moderatorPanel-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X GET\
+-H "Accept: application/json"\
+"http://localhost:8080/demo/moderator"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Demo-moderatorPanel-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.DemoApi;
+
+import java.io.File;
+import java.util.*;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.moderatorPanel();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#moderatorPanel");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Demo-moderatorPanel-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.DemoApi;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.moderatorPanel();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#moderatorPanel");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Demo-moderatorPanel-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Demo-moderatorPanel-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">
+DemoApi *apiInstance = [[DemoApi alloc] init];
+
+// Pannello moderatore
+[apiInstance moderatorPanelWithCompletionHandler: 
+              ^(Object output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-moderatorPanel-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.DemoApi()
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.moderatorPanel(callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Demo-moderatorPanel-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Demo-moderatorPanel-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class moderatorPanelExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new DemoApi();
+
+            try
+            {
+                // Pannello moderatore
+                Object result = apiInstance.moderatorPanel();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling DemoApi.moderatorPanel: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-moderatorPanel-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiDemoApi();
+
+try {
+    $result = $api_instance->moderatorPanel();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DemoApi->moderatorPanel: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-moderatorPanel-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::DemoApi;
+
+my $api_instance = WWW::SwaggerClient::DemoApi->new();
+
+eval { 
+    my $result = $api_instance->moderatorPanel();
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling DemoApi->moderatorPanel: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-moderatorPanel-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.DemoApi()
+
+try: 
+    # Pannello moderatore
+    api_response = api_instance.moderator_panel()
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling DemoApi->moderatorPanel: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 200 - Accesso moderatore </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-moderatorPanel-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-moderatorPanel-200-schema">
+                                  <div id='responses-moderatorPanel-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Accesso moderatore",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "access" : {
+            "type" : "string"
+          },
+          "userCode" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-moderatorPanel-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-moderatorPanel-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-moderatorPanel-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 401 - Non autenticato o ruolo mancante </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-moderatorPanel-401-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-moderatorPanel-401-schema">
+                                  <div id='responses-moderatorPanel-401-schema-401' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Non autenticato o ruolo mancante",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-moderatorPanel-401-schema-data').val(stringify(schema));
+                                        var result = $('#responses-moderatorPanel-401-schema-401');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-moderatorPanel-401-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                    <div id="api-Demo-publicInfo">
+                      <article id="api-Demo-publicInfo-0" data-group="User" data-name="publicInfo" data-version="0">
+                        <div class="pull-left">
+                          <h1>publicInfo</h1>
+                          <p>Endpoint pubblico di info</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Accesso aperto, nessuna autenticazione richiesta</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/public/info</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Demo-publicInfo-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Demo-publicInfo-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Demo-publicInfo-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Demo-publicInfo-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Demo-publicInfo-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Demo-publicInfo-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Demo-publicInfo-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Demo-publicInfo-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Demo-publicInfo-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Demo-publicInfo-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Demo-publicInfo-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Demo-publicInfo-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X GET\
+-H "Accept: application/json"\
+"http://localhost:8080/public/info"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Demo-publicInfo-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.DemoApi;
+
+import java.io.File;
+import java.util.*;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.publicInfo();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#publicInfo");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Demo-publicInfo-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.DemoApi;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.publicInfo();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#publicInfo");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Demo-publicInfo-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Demo-publicInfo-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">
+DemoApi *apiInstance = [[DemoApi alloc] init];
+
+// Endpoint pubblico di info
+[apiInstance publicInfoWithCompletionHandler: 
+              ^(Object output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-publicInfo-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.DemoApi()
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.publicInfo(callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Demo-publicInfo-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Demo-publicInfo-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class publicInfoExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new DemoApi();
+
+            try
+            {
+                // Endpoint pubblico di info
+                Object result = apiInstance.publicInfo();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling DemoApi.publicInfo: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-publicInfo-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiDemoApi();
+
+try {
+    $result = $api_instance->publicInfo();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DemoApi->publicInfo: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-publicInfo-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::DemoApi;
+
+my $api_instance = WWW::SwaggerClient::DemoApi->new();
+
+eval { 
+    my $result = $api_instance->publicInfo();
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling DemoApi->publicInfo: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-publicInfo-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.DemoApi()
+
+try: 
+    # Endpoint pubblico di info
+    api_response = api_instance.public_info()
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling DemoApi->publicInfo: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 200 - Info pubblica </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-publicInfo-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-publicInfo-200-schema">
+                                  <div id='responses-publicInfo-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Info pubblica",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "access" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-publicInfo-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-publicInfo-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-publicInfo-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                    <div id="api-Demo-userProfile">
+                      <article id="api-Demo-userProfile-0" data-group="User" data-name="userProfile" data-version="0">
+                        <div class="pull-left">
+                          <h1>userProfile</h1>
+                          <p>Profilo utente</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Accessibile solo con ruolo &#x27;user&#x27;</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/demo/user</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Demo-userProfile-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Demo-userProfile-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Demo-userProfile-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Demo-userProfile-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Demo-userProfile-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Demo-userProfile-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Demo-userProfile-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Demo-userProfile-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Demo-userProfile-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Demo-userProfile-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Demo-userProfile-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Demo-userProfile-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X GET\
+-H "Accept: application/json"\
+"http://localhost:8080/demo/user"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Demo-userProfile-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.DemoApi;
+
+import java.io.File;
+import java.util.*;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.userProfile();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#userProfile");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Demo-userProfile-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.DemoApi;
+
+public class DemoApiExample {
+
+    public static void main(String[] args) {
+        DemoApi apiInstance = new DemoApi();
+        try {
+            Object result = apiInstance.userProfile();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DemoApi#userProfile");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Demo-userProfile-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Demo-userProfile-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">
+DemoApi *apiInstance = [[DemoApi alloc] init];
+
+// Profilo utente
+[apiInstance userProfileWithCompletionHandler: 
+              ^(Object output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-userProfile-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.DemoApi()
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.userProfile(callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Demo-userProfile-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Demo-userProfile-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class userProfileExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new DemoApi();
+
+            try
+            {
+                // Profilo utente
+                Object result = apiInstance.userProfile();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling DemoApi.userProfile: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-userProfile-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiDemoApi();
+
+try {
+    $result = $api_instance->userProfile();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DemoApi->userProfile: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-userProfile-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::DemoApi;
+
+my $api_instance = WWW::SwaggerClient::DemoApi->new();
+
+eval { 
+    my $result = $api_instance->userProfile();
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling DemoApi->userProfile: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Demo-userProfile-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.DemoApi()
+
+try: 
+    # Profilo utente
+    api_response = api_instance.user_profile()
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling DemoApi->userProfile: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 200 - Accesso utente </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-userProfile-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-userProfile-200-schema">
+                                  <div id='responses-userProfile-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Accesso utente",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "access" : {
+            "type" : "string"
+          },
+          "userCode" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-userProfile-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-userProfile-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-userProfile-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 401 - Non autenticato o ruolo mancante </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-userProfile-401-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-userProfile-401-schema">
+                                  <div id='responses-userProfile-401-schema-401' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Non autenticato o ruolo mancante",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-userProfile-401-schema-data').val(stringify(schema));
+                                        var result = $('#responses-userProfile-401-schema-401');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-userProfile-401-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                  </section>
+                <section id="api-Roles">
+                  <h1>Roles</h1>
+                    <div id="api-Roles-assignRole">
+                      <article id="api-Roles-assignRole-0" data-group="User" data-name="assignRole" data-version="0">
+                        <div class="pull-left">
+                          <h1>assignRole</h1>
+                          <p>Assegna un ruolo a un utente</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Assegna un ruolo a un utente (solo admin)</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="post"><code><span class="pln">/users/{userCode}/roles</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Roles-assignRole-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Roles-assignRole-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Roles-assignRole-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Roles-assignRole-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Roles-assignRole-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Roles-assignRole-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Roles-assignRole-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Roles-assignRole-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Roles-assignRole-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Roles-assignRole-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Roles-assignRole-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Roles-assignRole-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X POST\
+-H "Accept: application/json"\
+-H "Content-Type: application/json"\
+"http://localhost:8080/users/{userCode}/roles"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Roles-assignRole-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.RolesApi;
+
+import java.io.File;
+import java.util.*;
+
+public class RolesApiExample {
+
+    public static void main(String[] args) {
+        
+        RolesApi apiInstance = new RolesApi();
+        AssignRoleRequest body = ; // AssignRoleRequest | 
+        String userCode = userCode_example; // String | Codice univoco utente
+        try {
+            Object result = apiInstance.assignRole(body, userCode);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RolesApi#assignRole");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Roles-assignRole-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.RolesApi;
+
+public class RolesApiExample {
+
+    public static void main(String[] args) {
+        RolesApi apiInstance = new RolesApi();
+        AssignRoleRequest body = ; // AssignRoleRequest | 
+        String userCode = userCode_example; // String | Codice univoco utente
+        try {
+            Object result = apiInstance.assignRole(body, userCode);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RolesApi#assignRole");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Roles-assignRole-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Roles-assignRole-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">AssignRoleRequest *body = ; // 
+String *userCode = userCode_example; // Codice univoco utente
+
+RolesApi *apiInstance = [[RolesApi alloc] init];
+
+// Assegna un ruolo a un utente
+[apiInstance assignRoleWith:body
+    userCode:userCode
+              completionHandler: ^(Object output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-assignRole-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.RolesApi()
+var body = ; // {{AssignRoleRequest}} 
+var userCode = userCode_example; // {{String}} Codice univoco utente
+
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.assignRole(bodyuserCode, callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Roles-assignRole-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Roles-assignRole-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class assignRoleExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new RolesApi();
+            var body = new AssignRoleRequest(); // AssignRoleRequest | 
+            var userCode = userCode_example;  // String | Codice univoco utente
+
+            try
+            {
+                // Assegna un ruolo a un utente
+                Object result = apiInstance.assignRole(body, userCode);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RolesApi.assignRole: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-assignRole-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiRolesApi();
+$body = ; // AssignRoleRequest | 
+$userCode = userCode_example; // String | Codice univoco utente
+
+try {
+    $result = $api_instance->assignRole($body, $userCode);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling RolesApi->assignRole: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-assignRole-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::RolesApi;
+
+my $api_instance = WWW::SwaggerClient::RolesApi->new();
+my $body = WWW::SwaggerClient::Object::AssignRoleRequest->new(); # AssignRoleRequest | 
+my $userCode = userCode_example; # String | Codice univoco utente
+
+eval { 
+    my $result = $api_instance->assignRole(body => $body, userCode => $userCode);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling RolesApi->assignRole: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-assignRole-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.RolesApi()
+body =  # AssignRoleRequest | 
+userCode = userCode_example # String | Codice univoco utente
+
+try: 
+    # Assegna un ruolo a un utente
+    api_response = api_instance.assign_role(body, userCode)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling RolesApi->assignRole: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+                            <div class="methodsubtabletitle">Path parameters</div>
+                            <table id="methodsubtable">
+                                <tr>
+                                  <th width="150px">Name</th>
+                                  <th>Description</th>
+                                </tr>
+                                  <tr><td style="width:150px;">userCode*</td>
+                                  <td>
+                                  
+                                  
+                                      <div id="d2e199_assignRole_userCode">
+                                          <div class="json-schema-view">
+                                              <div class="primitive">
+                                                  <span class="type">
+                                                      String
+                                                  </span>
+                                  
+                                                      <div class="inner description">
+                                                          Codice univoco utente
+                                                      </div>
+                                              </div>
+                                                  <div class="inner required">
+                                                      Required
+                                                  </div>
+                                          </div>
+                                      </div>
+                                  </td>
+                                  </tr>
+                            </table>
+
+
+                            <div class="methodsubtabletitle">Body parameters</div>
+                            <table id="methodsubtable">
+                              <tr>
+                                <th width="150px">Name</th>
+                                <th>Description</th>
+                              </tr>
+                                <tr><td style="width:150px;">body <span style="color:red;">*</span></td>
+                                <td>
+                                
+                                
+                                <script>
+                                $(document).ready(function() {
+                                  var schemaWrapper = {
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/AssignRoleRequest"
+      }
+    }
+  },
+  "required" : true
+};
+                                  var schema = schemaWrapper.content["application/json"].schema;
+                                  if (schema.$ref != null) {
+                                    schema = defsParser.$refs.get(schema.$ref);
+                                  } else {
+                                    schemaWrapper.components = {};
+                                    schemaWrapper.components.schemas = Object.assign({}, defs);
+                                    $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                      console.log(err);
+                                    });
+                                  }
+                                
+                                  var view = new JSONSchemaView(schema,2,{isBodyParam: true});
+                                  var result = $('#d2e199_assignRole_body');
+                                  result.empty();
+                                  result.append(view.render());
+                                });
+                                </script>
+                                <div id="d2e199_assignRole_body"></div>
+                                </td>
+                                </tr>
+                            </table>
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 201 - Ruolo assegnato con successo </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-assignRole-201-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-assignRole-201-schema">
+                                  <div id='responses-assignRole-201-schema-201' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Ruolo assegnato con successo",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "userCode" : {
+            "type" : "string"
+          },
+          "roleName" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-assignRole-201-schema-data').val(stringify(schema));
+                                        var result = $('#responses-assignRole-201-schema-201');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-assignRole-201-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 200 - Ruolo già assegnato </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-assignRole-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-assignRole-200-schema">
+                                  <div id='responses-assignRole-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Ruolo già assegnato",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "userCode" : {
+            "type" : "string"
+          },
+          "roleName" : {
+            "type" : "string"
+          }
+        },
+        "x-content-type" : "application/json"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-assignRole-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-assignRole-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-assignRole-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 400 - Input non valido </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-assignRole-400-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-assignRole-400-schema">
+                                  <div id='responses-assignRole-400-schema-400' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Input non valido",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-assignRole-400-schema-data').val(stringify(schema));
+                                        var result = $('#responses-assignRole-400-schema-400');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-assignRole-400-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 404 - Utente non trovato </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-assignRole-404-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-assignRole-404-schema">
+                                  <div id='responses-assignRole-404-schema-404' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Utente non trovato",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-assignRole-404-schema-data').val(stringify(schema));
+                                        var result = $('#responses-assignRole-404-schema-404');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-assignRole-404-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                    <div id="api-Roles-getUserRoles">
+                      <article id="api-Roles-getUserRoles-0" data-group="User" data-name="getUserRoles" data-version="0">
+                        <div class="pull-left">
+                          <h1>getUserRoles</h1>
+                          <p>Ottieni i ruoli di un utente</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Restituisce tutti i ruoli assegnati a un utente (solo admin)</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/users/{userCode}/roles</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Roles-getUserRoles-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Roles-getUserRoles-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Roles-getUserRoles-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Roles-getUserRoles-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Roles-getUserRoles-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X GET\
+-H "Accept: application/json"\
+"http://localhost:8080/users/{userCode}/roles"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Roles-getUserRoles-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.RolesApi;
+
+import java.io.File;
+import java.util.*;
+
+public class RolesApiExample {
+
+    public static void main(String[] args) {
+        
+        RolesApi apiInstance = new RolesApi();
+        String userCode = userCode_example; // String | Codice univoco utente
+        try {
+            UserRolesResponse result = apiInstance.getUserRoles(userCode);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RolesApi#getUserRoles");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Roles-getUserRoles-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.RolesApi;
+
+public class RolesApiExample {
+
+    public static void main(String[] args) {
+        RolesApi apiInstance = new RolesApi();
+        String userCode = userCode_example; // String | Codice univoco utente
+        try {
+            UserRolesResponse result = apiInstance.getUserRoles(userCode);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RolesApi#getUserRoles");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Roles-getUserRoles-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Roles-getUserRoles-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">String *userCode = userCode_example; // Codice univoco utente
+
+RolesApi *apiInstance = [[RolesApi alloc] init];
+
+// Ottieni i ruoli di un utente
+[apiInstance getUserRolesWith:userCode
+              completionHandler: ^(UserRolesResponse output, NSError* error) {
+                            if (output) {
+                                NSLog(@"%@", output);
+                            }
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-getUserRoles-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.RolesApi()
+var userCode = userCode_example; // {{String}} Codice univoco utente
+
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+};
+api.getUserRoles(userCode, callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Roles-getUserRoles-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Roles-getUserRoles-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class getUserRolesExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new RolesApi();
+            var userCode = userCode_example;  // String | Codice univoco utente
+
+            try
+            {
+                // Ottieni i ruoli di un utente
+                UserRolesResponse result = apiInstance.getUserRoles(userCode);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RolesApi.getUserRoles: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-getUserRoles-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiRolesApi();
+$userCode = userCode_example; // String | Codice univoco utente
+
+try {
+    $result = $api_instance->getUserRoles($userCode);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling RolesApi->getUserRoles: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-getUserRoles-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::RolesApi;
+
+my $api_instance = WWW::SwaggerClient::RolesApi->new();
+my $userCode = userCode_example; # String | Codice univoco utente
+
+eval { 
+    my $result = $api_instance->getUserRoles(userCode => $userCode);
+    print Dumper($result);
+};
+if ($@) {
+    warn "Exception when calling RolesApi->getUserRoles: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-getUserRoles-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.RolesApi()
+userCode = userCode_example # String | Codice univoco utente
+
+try: 
+    # Ottieni i ruoli di un utente
+    api_response = api_instance.get_user_roles(userCode)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling RolesApi->getUserRoles: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+                            <div class="methodsubtabletitle">Path parameters</div>
+                            <table id="methodsubtable">
+                                <tr>
+                                  <th width="150px">Name</th>
+                                  <th>Description</th>
+                                </tr>
+                                  <tr><td style="width:150px;">userCode*</td>
+                                  <td>
+                                  
+                                  
+                                      <div id="d2e199_getUserRoles_userCode">
+                                          <div class="json-schema-view">
+                                              <div class="primitive">
+                                                  <span class="type">
+                                                      String
+                                                  </span>
+                                  
+                                                      <div class="inner description">
+                                                          Codice univoco utente
+                                                      </div>
+                                              </div>
+                                                  <div class="inner required">
+                                                      Required
+                                                  </div>
+                                          </div>
+                                      </div>
+                                  </td>
+                                  </tr>
+                            </table>
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 200 - Ruoli trovati </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-getUserRoles-200-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-getUserRoles-200-schema">
+                                  <div id='responses-getUserRoles-200-schema-200' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Ruoli trovati",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/UserRolesResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-getUserRoles-200-schema-data').val(stringify(schema));
+                                        var result = $('#responses-getUserRoles-200-schema-200');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-getUserRoles-200-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 400 - Codice utente mancante o non valido </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-getUserRoles-400-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-getUserRoles-400-schema">
+                                  <div id='responses-getUserRoles-400-schema-400' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Codice utente mancante o non valido",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-getUserRoles-400-schema-data').val(stringify(schema));
+                                        var result = $('#responses-getUserRoles-400-schema-400');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-getUserRoles-400-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 404 - Utente non trovato </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-getUserRoles-404-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-getUserRoles-404-schema">
+                                  <div id='responses-getUserRoles-404-schema-404' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Utente non trovato",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-getUserRoles-404-schema-data').val(stringify(schema));
+                                        var result = $('#responses-getUserRoles-404-schema-404');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-getUserRoles-404-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                    <div id="api-Roles-removeRole">
+                      <article id="api-Roles-removeRole-0" data-group="User" data-name="removeRole" data-version="0">
+                        <div class="pull-left">
+                          <h1>removeRole</h1>
+                          <p>Rimuovi un ruolo da un utente</p>
+                        </div>
+                        <div class="pull-right"></div>
+                        <div class="clearfix"></div>
+                        <p></p>
+                        <p class="marked">Rimuove un ruolo assegnato a un utente (solo admin)</p>
+                        <p></p>
+                        <br />
+                        <pre class="prettyprint language-html prettyprinted" data-type="delete"><code><span class="pln">/users/{userCode}/roles/{roleName}</span></code></pre>
+                        <p>
+                          <h3>Usage and SDK Samples</h3>
+                        </p>
+                        <ul class="nav nav-tabs nav-tabs-examples">
+                          <li class="active"><a href="#examples-Roles-removeRole-0-curl">Curl</a></li>
+                          <li class=""><a href="#examples-Roles-removeRole-0-java">Java</a></li>
+                          <li class=""><a href="#examples-Roles-removeRole-0-android">Android</a></li>
+                          <!--<li class=""><a href="#examples-Roles-removeRole-0-groovy">Groovy</a></li>-->
+                          <li class=""><a href="#examples-Roles-removeRole-0-objc">Obj-C</a></li>
+                          <li class=""><a href="#examples-Roles-removeRole-0-javascript">JavaScript</a></li>
+                          <!--<li class=""><a href="#examples-Roles-removeRole-0-angular">Angular</a></li>-->
+                          <li class=""><a href="#examples-Roles-removeRole-0-csharp">C#</a></li>
+                          <li class=""><a href="#examples-Roles-removeRole-0-php">PHP</a></li>
+                          <li class=""><a href="#examples-Roles-removeRole-0-perl">Perl</a></li>
+                          <li class=""><a href="#examples-Roles-removeRole-0-python">Python</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                          <div class="tab-pane active" id="examples-Roles-removeRole-0-curl">
+                           <pre class="prettyprint"><code class="language-bsh">curl -X DELETE\
+-H "Accept: application/json"\
+"http://localhost:8080/users/{userCode}/roles/{roleName}"</code></pre>
+                          </div>
+                          <div class="tab-pane" id="examples-Roles-removeRole-0-java">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.*;
+import io.swagger.client.auth.*;
+import io.swagger.client.model.*;
+import io.swagger.client.api.RolesApi;
+
+import java.io.File;
+import java.util.*;
+
+public class RolesApiExample {
+
+    public static void main(String[] args) {
+        
+        RolesApi apiInstance = new RolesApi();
+        String userCode = userCode_example; // String | Codice univoco utente
+        String roleName = roleName_example; // String | Nome del ruolo
+        try {
+            apiInstance.removeRole(userCode, roleName);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RolesApi#removeRole");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+
+                          <div class="tab-pane" id="examples-Roles-removeRole-0-android">
+                            <pre class="prettyprint"><code class="language-java">import io.swagger.client.api.RolesApi;
+
+public class RolesApiExample {
+
+    public static void main(String[] args) {
+        RolesApi apiInstance = new RolesApi();
+        String userCode = userCode_example; // String | Codice univoco utente
+        String roleName = roleName_example; // String | Nome del ruolo
+        try {
+            apiInstance.removeRole(userCode, roleName);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RolesApi#removeRole");
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                          </div>
+  <!--
+  <div class="tab-pane" id="examples-Roles-removeRole-0-groovy">
+  <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+  </div> -->
+                            <div class="tab-pane" id="examples-Roles-removeRole-0-objc">
+                              <pre class="prettyprint"><code class="language-cpp">String *userCode = userCode_example; // Codice univoco utente
+String *roleName = roleName_example; // Nome del ruolo
+
+RolesApi *apiInstance = [[RolesApi alloc] init];
+
+// Rimuovi un ruolo da un utente
+[apiInstance removeRoleWith:userCode
+    roleName:roleName
+              completionHandler: ^(NSError* error) {
+                            if (error) {
+                                NSLog(@"Error: %@", error);
+                            }
+                        }];
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-removeRole-0-javascript">
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
+
+var api = new UserRoleApi.RolesApi()
+var userCode = userCode_example; // {{String}} Codice univoco utente
+var roleName = roleName_example; // {{String}} Nome del ruolo
+
+var callback = function(error, data, response) {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully.');
+  }
+};
+api.removeRole(userCode, roleName, callback);
+</code></pre>
+                            </div>
+
+                            <!--<div class="tab-pane" id="examples-Roles-removeRole-0-angular">
+              <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
+            </div>-->
+                            <div class="tab-pane" id="examples-Roles-removeRole-0-csharp">
+                              <pre class="prettyprint"><code class="language-cs">using System;
+using System.Diagnostics;
+using IO.Swagger.Api;
+using IO.Swagger.Client;
+using IO.Swagger.Model;
+
+namespace Example
+{
+    public class removeRoleExample
+    {
+        public void main()
+        {
+
+            var apiInstance = new RolesApi();
+            var userCode = userCode_example;  // String | Codice univoco utente
+            var roleName = roleName_example;  // String | Nome del ruolo
+
+            try
+            {
+                // Rimuovi un ruolo da un utente
+                apiInstance.removeRole(userCode, roleName);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RolesApi.removeRole: " + e.Message );
+            }
+        }
+    }
+}
+</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-removeRole-0-php">
+                              <pre class="prettyprint"><code class="language-php"><&#63;php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+$api_instance = new Swagger\Client\ApiRolesApi();
+$userCode = userCode_example; // String | Codice univoco utente
+$roleName = roleName_example; // String | Nome del ruolo
+
+try {
+    $api_instance->removeRole($userCode, $roleName);
+} catch (Exception $e) {
+    echo 'Exception when calling RolesApi->removeRole: ', $e->getMessage(), PHP_EOL;
+}
+?></code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-removeRole-0-perl">
+                              <pre class="prettyprint"><code class="language-perl">use Data::Dumper;
+use WWW::SwaggerClient::Configuration;
+use WWW::SwaggerClient::RolesApi;
+
+my $api_instance = WWW::SwaggerClient::RolesApi->new();
+my $userCode = userCode_example; # String | Codice univoco utente
+my $roleName = roleName_example; # String | Nome del ruolo
+
+eval { 
+    $api_instance->removeRole(userCode => $userCode, roleName => $roleName);
+};
+if ($@) {
+    warn "Exception when calling RolesApi->removeRole: $@\n";
+}</code></pre>
+                            </div>
+
+                            <div class="tab-pane" id="examples-Roles-removeRole-0-python">
+                              <pre class="prettyprint"><code class="language-python">from __future__ import print_statement
+import time
+import swagger_client
+from swagger_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = swagger_client.RolesApi()
+userCode = userCode_example # String | Codice univoco utente
+roleName = roleName_example # String | Nome del ruolo
+
+try: 
+    # Rimuovi un ruolo da un utente
+    api_instance.remove_role(userCode, roleName)
+except ApiException as e:
+    print("Exception when calling RolesApi->removeRole: %s\n" % e)</code></pre>
+                            </div>
+                          </div>
+
+                          <h2>Parameters</h2>
+
+                            <div class="methodsubtabletitle">Path parameters</div>
+                            <table id="methodsubtable">
+                                <tr>
+                                  <th width="150px">Name</th>
+                                  <th>Description</th>
+                                </tr>
+                                  <tr><td style="width:150px;">userCode*</td>
+                                  <td>
+                                  
+                                  
+                                      <div id="d2e199_removeRole_userCode">
+                                          <div class="json-schema-view">
+                                              <div class="primitive">
+                                                  <span class="type">
+                                                      String
+                                                  </span>
+                                  
+                                                      <div class="inner description">
+                                                          Codice univoco utente
+                                                      </div>
+                                              </div>
+                                                  <div class="inner required">
+                                                      Required
+                                                  </div>
+                                          </div>
+                                      </div>
+                                  </td>
+                                  </tr>
+                                  <tr><td style="width:150px;">roleName*</td>
+                                  <td>
+                                  
+                                  
+                                      <div id="d2e199_removeRole_roleName">
+                                          <div class="json-schema-view">
+                                              <div class="primitive">
+                                                  <span class="type">
+                                                      String
+                                                  </span>
+                                  
+                                                      <div class="inner description">
+                                                          Nome del ruolo
+                                                      </div>
+                                              </div>
+                                                  <div class="inner required">
+                                                      Required
+                                                  </div>
+                                          </div>
+                                      </div>
+                                  </td>
+                                  </tr>
+                            </table>
+
+
+
+
+
+                          <h2>Responses</h2>
+                            <h3> Status: 204 - Ruolo rimosso con successo </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                            </div>
+
+                            <h3> Status: 400 - Parametri mancanti o non validi </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-removeRole-400-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-removeRole-400-schema">
+                                  <div id='responses-removeRole-400-schema-400' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Parametri mancanti o non validi",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-removeRole-400-schema-data').val(stringify(schema));
+                                        var result = $('#responses-removeRole-400-schema-400');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-removeRole-400-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 404 - Assegnazione ruolo non trovata </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-removeRole-404-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-removeRole-404-schema">
+                                  <div id='responses-removeRole-404-schema-404' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "Assegnazione ruolo non trovata",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-removeRole-404-schema-data').val(stringify(schema));
+                                        var result = $('#responses-removeRole-404-schema-404');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-removeRole-404-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                        </article>
+                      </div>
+                      <hr>
+                  </section>
                 <section id="api-Users">
                   <h1>Users</h1>
                     <div id="api-Users-createUser">
                       <article id="api-Users-createUser-0" data-group="User" data-name="createUser" data-version="0">
                         <div class="pull-left">
                           <h1>createUser</h1>
-                          <p>Create a new user</p>
+                          <p>Crea un nuovo utente</p>
                         </div>
                         <div class="pull-right"></div>
                         <div class="clearfix"></div>
                         <p></p>
-                        <p class="marked">Creates a new user with the provided data</p>
+                        <p class="marked">Crea un nuovo utente con i dati forniti</p>
                         <p></p>
                         <br />
                         <pre class="prettyprint language-html prettyprinted" data-type="post"><code><span class="pln">/users</span></code></pre>
@@ -929,7 +3836,7 @@ public class UsersApiExample {
 
 UsersApi *apiInstance = [[UsersApi alloc] init];
 
-// Create a new user
+// Crea un nuovo utente
 [apiInstance createUserWith:body
               completionHandler: ^(UserResponse output, NSError* error) {
                             if (output) {
@@ -943,9 +3850,9 @@ UsersApi *apiInstance = [[UsersApi alloc] init];
                             </div>
 
                             <div class="tab-pane" id="examples-Users-createUser-0-javascript">
-                              <pre class="prettyprint"><code class="language-js">var UserCrudApi = require('user_crud_api');
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
 
-var api = new UserCrudApi.UsersApi()
+var api = new UserRoleApi.UsersApi()
 var body = ; // {{CreateUserRequest}} 
 
 var callback = function(error, data, response) {
@@ -981,7 +3888,7 @@ namespace Example
 
             try
             {
-                // Create a new user
+                // Crea un nuovo utente
                 UserResponse result = apiInstance.createUser(body);
                 Debug.WriteLine(result);
             }
@@ -1040,7 +3947,7 @@ api_instance = swagger_client.UsersApi()
 body =  # CreateUserRequest | 
 
 try: 
-    # Create a new user
+    # Crea un nuovo utente
     api_response = api_instance.create_user(body)
     pprint(api_response)
 except ApiException as e:
@@ -1099,7 +4006,7 @@ except ApiException as e:
 
 
                           <h2>Responses</h2>
-                            <h3> Status: 201 - User created successfully </h3>
+                            <h3> Status: 201 - Utente creato con successo </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -1114,7 +4021,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "User created successfully",
+  "description" : "Utente creato con successo",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -1147,7 +4054,7 @@ except ApiException as e:
                                 </div>
                             </div>
 
-                            <h3> Status: 400 - Invalid input </h3>
+                            <h3> Status: 400 - Input non valido </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -1162,7 +4069,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "Invalid input",
+  "description" : "Input non valido",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -1202,12 +4109,12 @@ except ApiException as e:
                       <article id="api-Users-deleteUser-0" data-group="User" data-name="deleteUser" data-version="0">
                         <div class="pull-left">
                           <h1>deleteUser</h1>
-                          <p>Delete user</p>
+                          <p>Elimina utente</p>
                         </div>
                         <div class="pull-right"></div>
                         <div class="clearfix"></div>
                         <p></p>
-                        <p class="marked">Deletes a user by ID</p>
+                        <p class="marked">Elimina un utente tramite ID</p>
                         <p></p>
                         <br />
                         <pre class="prettyprint language-html prettyprinted" data-type="delete"><code><span class="pln">/users/{id}</span></code></pre>
@@ -1248,7 +4155,7 @@ public class UsersApiExample {
     public static void main(String[] args) {
         
         UsersApi apiInstance = new UsersApi();
-        Long id = 789; // Long | User ID
+        Long id = 789; // Long | ID utente
         try {
             apiInstance.deleteUser(id);
         } catch (ApiException e) {
@@ -1266,7 +4173,7 @@ public class UsersApiExample {
 
     public static void main(String[] args) {
         UsersApi apiInstance = new UsersApi();
-        Long id = 789; // Long | User ID
+        Long id = 789; // Long | ID utente
         try {
             apiInstance.deleteUser(id);
         } catch (ApiException e) {
@@ -1281,11 +4188,11 @@ public class UsersApiExample {
   <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
   </div> -->
                             <div class="tab-pane" id="examples-Users-deleteUser-0-objc">
-                              <pre class="prettyprint"><code class="language-cpp">Long *id = 789; // User ID
+                              <pre class="prettyprint"><code class="language-cpp">Long *id = 789; // ID utente
 
 UsersApi *apiInstance = [[UsersApi alloc] init];
 
-// Delete user
+// Elimina utente
 [apiInstance deleteUserWith:id
               completionHandler: ^(NSError* error) {
                             if (error) {
@@ -1296,10 +4203,10 @@ UsersApi *apiInstance = [[UsersApi alloc] init];
                             </div>
 
                             <div class="tab-pane" id="examples-Users-deleteUser-0-javascript">
-                              <pre class="prettyprint"><code class="language-js">var UserCrudApi = require('user_crud_api');
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
 
-var api = new UserCrudApi.UsersApi()
-var id = 789; // {{Long}} User ID
+var api = new UserRoleApi.UsersApi()
+var id = 789; // {{Long}} ID utente
 
 var callback = function(error, data, response) {
   if (error) {
@@ -1330,11 +4237,11 @@ namespace Example
         {
 
             var apiInstance = new UsersApi();
-            var id = 789;  // Long | User ID
+            var id = 789;  // Long | ID utente
 
             try
             {
-                // Delete user
+                // Elimina utente
                 apiInstance.deleteUser(id);
             }
             catch (Exception e)
@@ -1352,7 +4259,7 @@ namespace Example
 require_once(__DIR__ . '/vendor/autoload.php');
 
 $api_instance = new Swagger\Client\ApiUsersApi();
-$id = 789; // Long | User ID
+$id = 789; // Long | ID utente
 
 try {
     $api_instance->deleteUser($id);
@@ -1368,7 +4275,7 @@ use WWW::SwaggerClient::Configuration;
 use WWW::SwaggerClient::UsersApi;
 
 my $api_instance = WWW::SwaggerClient::UsersApi->new();
-my $id = 789; # Long | User ID
+my $id = 789; # Long | ID utente
 
 eval { 
     $api_instance->deleteUser(id => $id);
@@ -1387,10 +4294,10 @@ from pprint import pprint
 
 # create an instance of the API class
 api_instance = swagger_client.UsersApi()
-id = 789 # Long | User ID
+id = 789 # Long | ID utente
 
 try: 
-    # Delete user
+    # Elimina utente
     api_instance.delete_user(id)
 except ApiException as e:
     print("Exception when calling UsersApi->deleteUser: %s\n" % e)</code></pre>
@@ -1420,7 +4327,7 @@ except ApiException as e:
                                                       </span>
                                   
                                                       <div class="inner description">
-                                                          User ID
+                                                          ID utente
                                                       </div>
                                               </div>
                                                   <div class="inner required">
@@ -1437,7 +4344,7 @@ except ApiException as e:
 
 
                           <h2>Responses</h2>
-                            <h3> Status: 204 - User deleted successfully </h3>
+                            <h3> Status: 204 - Utente eliminato con successo </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                             </ul>
@@ -1445,7 +4352,55 @@ except ApiException as e:
                             <div class="tab-content" style='margin-bottom: 10px;'>
                             </div>
 
-                            <h3> Status: 404 - User not found </h3>
+                            <h3> Status: 400 - ID utente non valido </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-deleteUser-400-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-deleteUser-400-schema">
+                                  <div id='responses-deleteUser-400-schema-400' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "ID utente non valido",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-deleteUser-400-schema-data').val(stringify(schema));
+                                        var result = $('#responses-deleteUser-400-schema-400');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-deleteUser-400-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 404 - Utente non trovato </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -1460,7 +4415,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "User not found",
+  "description" : "Utente non trovato",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -1500,12 +4455,12 @@ except ApiException as e:
                       <article id="api-Users-getUserById-0" data-group="User" data-name="getUserById" data-version="0">
                         <div class="pull-left">
                           <h1>getUserById</h1>
-                          <p>Get user by ID</p>
+                          <p>Ottieni utente per ID</p>
                         </div>
                         <div class="pull-right"></div>
                         <div class="clearfix"></div>
                         <p></p>
-                        <p class="marked">Returns a single user by ID</p>
+                        <p class="marked">Restituisce un singolo utente tramite ID</p>
                         <p></p>
                         <br />
                         <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/users/{id}</span></code></pre>
@@ -1546,7 +4501,7 @@ public class UsersApiExample {
     public static void main(String[] args) {
         
         UsersApi apiInstance = new UsersApi();
-        Long id = 789; // Long | User ID
+        Long id = 789; // Long | ID utente
         try {
             UserResponse result = apiInstance.getUserById(id);
             System.out.println(result);
@@ -1565,7 +4520,7 @@ public class UsersApiExample {
 
     public static void main(String[] args) {
         UsersApi apiInstance = new UsersApi();
-        Long id = 789; // Long | User ID
+        Long id = 789; // Long | ID utente
         try {
             UserResponse result = apiInstance.getUserById(id);
             System.out.println(result);
@@ -1581,11 +4536,11 @@ public class UsersApiExample {
   <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
   </div> -->
                             <div class="tab-pane" id="examples-Users-getUserById-0-objc">
-                              <pre class="prettyprint"><code class="language-cpp">Long *id = 789; // User ID
+                              <pre class="prettyprint"><code class="language-cpp">Long *id = 789; // ID utente
 
 UsersApi *apiInstance = [[UsersApi alloc] init];
 
-// Get user by ID
+// Ottieni utente per ID
 [apiInstance getUserByIdWith:id
               completionHandler: ^(UserResponse output, NSError* error) {
                             if (output) {
@@ -1599,10 +4554,10 @@ UsersApi *apiInstance = [[UsersApi alloc] init];
                             </div>
 
                             <div class="tab-pane" id="examples-Users-getUserById-0-javascript">
-                              <pre class="prettyprint"><code class="language-js">var UserCrudApi = require('user_crud_api');
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
 
-var api = new UserCrudApi.UsersApi()
-var id = 789; // {{Long}} User ID
+var api = new UserRoleApi.UsersApi()
+var id = 789; // {{Long}} ID utente
 
 var callback = function(error, data, response) {
   if (error) {
@@ -1633,11 +4588,11 @@ namespace Example
         {
 
             var apiInstance = new UsersApi();
-            var id = 789;  // Long | User ID
+            var id = 789;  // Long | ID utente
 
             try
             {
-                // Get user by ID
+                // Ottieni utente per ID
                 UserResponse result = apiInstance.getUserById(id);
                 Debug.WriteLine(result);
             }
@@ -1656,7 +4611,7 @@ namespace Example
 require_once(__DIR__ . '/vendor/autoload.php');
 
 $api_instance = new Swagger\Client\ApiUsersApi();
-$id = 789; // Long | User ID
+$id = 789; // Long | ID utente
 
 try {
     $result = $api_instance->getUserById($id);
@@ -1673,7 +4628,7 @@ use WWW::SwaggerClient::Configuration;
 use WWW::SwaggerClient::UsersApi;
 
 my $api_instance = WWW::SwaggerClient::UsersApi->new();
-my $id = 789; # Long | User ID
+my $id = 789; # Long | ID utente
 
 eval { 
     my $result = $api_instance->getUserById(id => $id);
@@ -1693,10 +4648,10 @@ from pprint import pprint
 
 # create an instance of the API class
 api_instance = swagger_client.UsersApi()
-id = 789 # Long | User ID
+id = 789 # Long | ID utente
 
 try: 
-    # Get user by ID
+    # Ottieni utente per ID
     api_response = api_instance.get_user_by_id(id)
     pprint(api_response)
 except ApiException as e:
@@ -1727,7 +4682,7 @@ except ApiException as e:
                                                       </span>
                                   
                                                       <div class="inner description">
-                                                          User ID
+                                                          ID utente
                                                       </div>
                                               </div>
                                                   <div class="inner required">
@@ -1744,7 +4699,7 @@ except ApiException as e:
 
 
                           <h2>Responses</h2>
-                            <h3> Status: 200 - Successful operation </h3>
+                            <h3> Status: 200 - Operazione riuscita </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -1759,7 +4714,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "Successful operation",
+  "description" : "Operazione riuscita",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -1792,7 +4747,55 @@ except ApiException as e:
                                 </div>
                             </div>
 
-                            <h3> Status: 404 - User not found </h3>
+                            <h3> Status: 400 - ID utente non valido </h3>
+
+                            <ul class="nav nav-tabs nav-tabs-examples" >
+                                <li class="active">
+                                  <a data-toggle="tab" href="#responses-getUserById-400-schema">Schema</a>
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content" style='margin-bottom: 10px;'>
+                                <div class="tab-pane active" id="responses-getUserById-400-schema">
+                                  <div id='responses-getUserById-400-schema-400' style="padding: 30px; border-left: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                                    <script>
+                                      $(document).ready(function() {
+                                        var schemaWrapper = {
+  "description" : "ID utente non valido",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ErrorResponse"
+      }
+    }
+  }
+};
+                                        var schema = schemaWrapper.content["application/json"].schema;
+                                        if (schema.$ref != null) {
+                                          schema = defsParser.$refs.get(schema.$ref);
+                                        } else {
+                                          schemaWrapper.components = {};
+                                          schemaWrapper.components.schemas = Object.assign({}, defs);
+                                          $RefParser.dereference(schemaWrapper).catch(function(err) {
+                                            console.log(err);
+                                          });
+                                        }
+
+                                        //console.log(JSON.stringify(schema));
+                                        var view = new JSONSchemaView(schema, 3);
+                                        $('#responses-getUserById-400-schema-data').val(stringify(schema));
+                                        var result = $('#responses-getUserById-400-schema-400');
+                                        result.empty();
+                                        result.append(view.render());
+                                      });
+                                    </script>
+                                  </div>
+                                  <input id='responses-getUserById-400-schema-data' type='hidden' value=''></input>
+                                </div>
+                            </div>
+
+                            <h3> Status: 404 - Utente non trovato </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -1807,7 +4810,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "User not found",
+  "description" : "Utente non trovato",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -1847,12 +4850,12 @@ except ApiException as e:
                       <article id="api-Users-getUsers-0" data-group="User" data-name="getUsers" data-version="0">
                         <div class="pull-left">
                           <h1>getUsers</h1>
-                          <p>Get all users or search</p>
+                          <p>Ottieni tutti gli utenti o ricerca</p>
                         </div>
                         <div class="pull-right"></div>
                         <div class="clearfix"></div>
                         <p></p>
-                        <p class="marked">Returns all users or filtered users based on query parameters</p>
+                        <p class="marked">Restituisce tutti gli utenti o filtra per nome/cognome</p>
                         <p></p>
                         <br />
                         <pre class="prettyprint language-html prettyprinted" data-type="get"><code><span class="pln">/users</span></code></pre>
@@ -1893,8 +4896,8 @@ public class UsersApiExample {
     public static void main(String[] args) {
         
         UsersApi apiInstance = new UsersApi();
-        String firstName = firstName_example; // String | Filter by first name (partial match)
-        String lastName = lastName_example; // String | Filter by last name (partial match)
+        String firstName = firstName_example; // String | Filtra per nome (match parziale)
+        String lastName = lastName_example; // String | Filtra per cognome (match parziale)
         try {
             array[UserResponse] result = apiInstance.getUsers(firstName, lastName);
             System.out.println(result);
@@ -1913,8 +4916,8 @@ public class UsersApiExample {
 
     public static void main(String[] args) {
         UsersApi apiInstance = new UsersApi();
-        String firstName = firstName_example; // String | Filter by first name (partial match)
-        String lastName = lastName_example; // String | Filter by last name (partial match)
+        String firstName = firstName_example; // String | Filtra per nome (match parziale)
+        String lastName = lastName_example; // String | Filtra per cognome (match parziale)
         try {
             array[UserResponse] result = apiInstance.getUsers(firstName, lastName);
             System.out.println(result);
@@ -1930,12 +4933,12 @@ public class UsersApiExample {
   <pre class="prettyprint language-json prettyprinted" data-type="json"><code>Coming Soon!</code></pre>
   </div> -->
                             <div class="tab-pane" id="examples-Users-getUsers-0-objc">
-                              <pre class="prettyprint"><code class="language-cpp">String *firstName = firstName_example; // Filter by first name (partial match) (optional)
-String *lastName = lastName_example; // Filter by last name (partial match) (optional)
+                              <pre class="prettyprint"><code class="language-cpp">String *firstName = firstName_example; // Filtra per nome (match parziale) (optional)
+String *lastName = lastName_example; // Filtra per cognome (match parziale) (optional)
 
 UsersApi *apiInstance = [[UsersApi alloc] init];
 
-// Get all users or search
+// Ottieni tutti gli utenti o ricerca
 [apiInstance getUsersWith:firstName
     lastName:lastName
               completionHandler: ^(array[UserResponse] output, NSError* error) {
@@ -1950,12 +4953,12 @@ UsersApi *apiInstance = [[UsersApi alloc] init];
                             </div>
 
                             <div class="tab-pane" id="examples-Users-getUsers-0-javascript">
-                              <pre class="prettyprint"><code class="language-js">var UserCrudApi = require('user_crud_api');
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
 
-var api = new UserCrudApi.UsersApi()
+var api = new UserRoleApi.UsersApi()
 var opts = { 
-  'firstName': firstName_example, // {{String}} Filter by first name (partial match)
-  'lastName': lastName_example // {{String}} Filter by last name (partial match)
+  'firstName': firstName_example, // {{String}} Filtra per nome (match parziale)
+  'lastName': lastName_example // {{String}} Filtra per cognome (match parziale)
 };
 var callback = function(error, data, response) {
   if (error) {
@@ -1986,12 +4989,12 @@ namespace Example
         {
 
             var apiInstance = new UsersApi();
-            var firstName = firstName_example;  // String | Filter by first name (partial match) (optional) 
-            var lastName = lastName_example;  // String | Filter by last name (partial match) (optional) 
+            var firstName = firstName_example;  // String | Filtra per nome (match parziale) (optional) 
+            var lastName = lastName_example;  // String | Filtra per cognome (match parziale) (optional) 
 
             try
             {
-                // Get all users or search
+                // Ottieni tutti gli utenti o ricerca
                 array[UserResponse] result = apiInstance.getUsers(firstName, lastName);
                 Debug.WriteLine(result);
             }
@@ -2010,8 +5013,8 @@ namespace Example
 require_once(__DIR__ . '/vendor/autoload.php');
 
 $api_instance = new Swagger\Client\ApiUsersApi();
-$firstName = firstName_example; // String | Filter by first name (partial match)
-$lastName = lastName_example; // String | Filter by last name (partial match)
+$firstName = firstName_example; // String | Filtra per nome (match parziale)
+$lastName = lastName_example; // String | Filtra per cognome (match parziale)
 
 try {
     $result = $api_instance->getUsers($firstName, $lastName);
@@ -2028,8 +5031,8 @@ use WWW::SwaggerClient::Configuration;
 use WWW::SwaggerClient::UsersApi;
 
 my $api_instance = WWW::SwaggerClient::UsersApi->new();
-my $firstName = firstName_example; # String | Filter by first name (partial match)
-my $lastName = lastName_example; # String | Filter by last name (partial match)
+my $firstName = firstName_example; # String | Filtra per nome (match parziale)
+my $lastName = lastName_example; # String | Filtra per cognome (match parziale)
 
 eval { 
     my $result = $api_instance->getUsers(firstName => $firstName, lastName => $lastName);
@@ -2049,11 +5052,11 @@ from pprint import pprint
 
 # create an instance of the API class
 api_instance = swagger_client.UsersApi()
-firstName = firstName_example # String | Filter by first name (partial match) (optional)
-lastName = lastName_example # String | Filter by last name (partial match) (optional)
+firstName = firstName_example # String | Filtra per nome (match parziale) (optional)
+lastName = lastName_example # String | Filtra per cognome (match parziale) (optional)
 
 try: 
-    # Get all users or search
+    # Ottieni tutti gli utenti o ricerca
     api_response = api_instance.get_users(firstName=firstName, lastName=lastName)
     pprint(api_response)
 except ApiException as e:
@@ -2085,7 +5088,7 @@ except ApiException as e:
                                                 </span>
                                 
                                                     <div class="inner description">
-                                                        Filter by first name (partial match)
+                                                        Filtra per nome (match parziale)
                                                     </div>
                                             </div>
                                         </div>
@@ -2104,7 +5107,7 @@ except ApiException as e:
                                                 </span>
                                 
                                                     <div class="inner description">
-                                                        Filter by last name (partial match)
+                                                        Filtra per cognome (match parziale)
                                                     </div>
                                             </div>
                                         </div>
@@ -2114,7 +5117,7 @@ except ApiException as e:
                             </table>
 
                           <h2>Responses</h2>
-                            <h3> Status: 200 - Successful operation </h3>
+                            <h3> Status: 200 - Operazione riuscita </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -2129,7 +5132,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "Successful operation",
+  "description" : "Operazione riuscita",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -2173,12 +5176,12 @@ except ApiException as e:
                       <article id="api-Users-updateUser-0" data-group="User" data-name="updateUser" data-version="0">
                         <div class="pull-left">
                           <h1>updateUser</h1>
-                          <p>Update user</p>
+                          <p>Aggiorna utente</p>
                         </div>
                         <div class="pull-right"></div>
                         <div class="clearfix"></div>
                         <p></p>
-                        <p class="marked">Updates an existing user by ID</p>
+                        <p class="marked">Aggiorna un utente esistente tramite ID</p>
                         <p></p>
                         <br />
                         <pre class="prettyprint language-html prettyprinted" data-type="put"><code><span class="pln">/users/{id}</span></code></pre>
@@ -2221,7 +5224,7 @@ public class UsersApiExample {
         
         UsersApi apiInstance = new UsersApi();
         UpdateUserRequest body = ; // UpdateUserRequest | 
-        Long id = 789; // Long | User ID
+        Long id = 789; // Long | ID utente
         try {
             UserResponse result = apiInstance.updateUser(body, id);
             System.out.println(result);
@@ -2241,7 +5244,7 @@ public class UsersApiExample {
     public static void main(String[] args) {
         UsersApi apiInstance = new UsersApi();
         UpdateUserRequest body = ; // UpdateUserRequest | 
-        Long id = 789; // Long | User ID
+        Long id = 789; // Long | ID utente
         try {
             UserResponse result = apiInstance.updateUser(body, id);
             System.out.println(result);
@@ -2258,11 +5261,11 @@ public class UsersApiExample {
   </div> -->
                             <div class="tab-pane" id="examples-Users-updateUser-0-objc">
                               <pre class="prettyprint"><code class="language-cpp">UpdateUserRequest *body = ; // 
-Long *id = 789; // User ID
+Long *id = 789; // ID utente
 
 UsersApi *apiInstance = [[UsersApi alloc] init];
 
-// Update user
+// Aggiorna utente
 [apiInstance updateUserWith:body
     id:id
               completionHandler: ^(UserResponse output, NSError* error) {
@@ -2277,11 +5280,11 @@ UsersApi *apiInstance = [[UsersApi alloc] init];
                             </div>
 
                             <div class="tab-pane" id="examples-Users-updateUser-0-javascript">
-                              <pre class="prettyprint"><code class="language-js">var UserCrudApi = require('user_crud_api');
+                              <pre class="prettyprint"><code class="language-js">var UserRoleApi = require('user__role_api');
 
-var api = new UserCrudApi.UsersApi()
+var api = new UserRoleApi.UsersApi()
 var body = ; // {{UpdateUserRequest}} 
-var id = 789; // {{Long}} User ID
+var id = 789; // {{Long}} ID utente
 
 var callback = function(error, data, response) {
   if (error) {
@@ -2313,11 +5316,11 @@ namespace Example
 
             var apiInstance = new UsersApi();
             var body = new UpdateUserRequest(); // UpdateUserRequest | 
-            var id = 789;  // Long | User ID
+            var id = 789;  // Long | ID utente
 
             try
             {
-                // Update user
+                // Aggiorna utente
                 UserResponse result = apiInstance.updateUser(body, id);
                 Debug.WriteLine(result);
             }
@@ -2337,7 +5340,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 
 $api_instance = new Swagger\Client\ApiUsersApi();
 $body = ; // UpdateUserRequest | 
-$id = 789; // Long | User ID
+$id = 789; // Long | ID utente
 
 try {
     $result = $api_instance->updateUser($body, $id);
@@ -2355,7 +5358,7 @@ use WWW::SwaggerClient::UsersApi;
 
 my $api_instance = WWW::SwaggerClient::UsersApi->new();
 my $body = WWW::SwaggerClient::Object::UpdateUserRequest->new(); # UpdateUserRequest | 
-my $id = 789; # Long | User ID
+my $id = 789; # Long | ID utente
 
 eval { 
     my $result = $api_instance->updateUser(body => $body, id => $id);
@@ -2376,10 +5379,10 @@ from pprint import pprint
 # create an instance of the API class
 api_instance = swagger_client.UsersApi()
 body =  # UpdateUserRequest | 
-id = 789 # Long | User ID
+id = 789 # Long | ID utente
 
 try: 
-    # Update user
+    # Aggiorna utente
     api_response = api_instance.update_user(body, id)
     pprint(api_response)
 except ApiException as e:
@@ -2410,7 +5413,7 @@ except ApiException as e:
                                                       </span>
                                   
                                                       <div class="inner description">
-                                                          User ID
+                                                          ID utente
                                                       </div>
                                               </div>
                                                   <div class="inner required">
@@ -2470,7 +5473,7 @@ except ApiException as e:
 
 
                           <h2>Responses</h2>
-                            <h3> Status: 200 - User updated successfully </h3>
+                            <h3> Status: 200 - Utente aggiornato con successo </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -2485,7 +5488,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "User updated successfully",
+  "description" : "Utente aggiornato con successo",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -2518,7 +5521,7 @@ except ApiException as e:
                                 </div>
                             </div>
 
-                            <h3> Status: 400 - Invalid input </h3>
+                            <h3> Status: 400 - Input non valido </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -2533,7 +5536,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "Invalid input",
+  "description" : "Input non valido",
   "content" : {
     "application/json" : {
       "schema" : {
@@ -2566,7 +5569,7 @@ except ApiException as e:
                                 </div>
                             </div>
 
-                            <h3> Status: 404 - User not found </h3>
+                            <h3> Status: 404 - Utente non trovato </h3>
 
                             <ul class="nav nav-tabs nav-tabs-examples" >
                                 <li class="active">
@@ -2581,7 +5584,7 @@ except ApiException as e:
                                     <script>
                                       $(document).ready(function() {
                                         var schemaWrapper = {
-  "description" : "User not found",
+  "description" : "Utente non trovato",
   "content" : {
     "application/json" : {
       "schema" : {

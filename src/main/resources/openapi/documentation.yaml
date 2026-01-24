@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: User CRUD API
-  description: REST API for managing User entities with CRUD operations
-  version: 1.0.0
+  title: User & Role API
+  description: REST API per la gestione di utenti, ruoli e demo RBAC
+  version: 1.1.0
   contact:
     name: API Support
     email: support@example.com
@@ -14,27 +14,26 @@ servers:
 paths:
   /users:
     get:
-      summary: Get all users or search
-      description: Returns all users or filtered users based on query parameters
+      summary: Ottieni tutti gli utenti o ricerca
+      description: Restituisce tutti gli utenti o filtra per nome/cognome
       operationId: getUsers
-      tags:
-        - Users
+      tags: [Users]
       parameters:
         - name: firstName
           in: query
-          description: Filter by first name (partial match)
+          description: Filtra per nome (match parziale)
           required: false
           schema:
             type: string
         - name: lastName
           in: query
-          description: Filter by last name (partial match)
+          description: Filtra per cognome (match parziale)
           required: false
           schema:
             type: string
       responses:
         '200':
-          description: Successful operation
+          description: Operazione riuscita
           content:
             application/json:
               schema:
@@ -43,11 +42,10 @@ paths:
                   $ref: '#/components/schemas/UserResponse'
 
     post:
-      summary: Create a new user
-      description: Creates a new user with the provided data
+      summary: Crea un nuovo utente
+      description: Crea un nuovo utente con i dati forniti
       operationId: createUser
-      tags:
-        - Users
+      tags: [Users]
       requestBody:
         required: true
         content:
@@ -56,13 +54,13 @@ paths:
               $ref: '#/components/schemas/CreateUserRequest'
       responses:
         '201':
-          description: User created successfully
+          description: Utente creato con successo
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserResponse'
         '400':
-          description: Invalid input
+          description: Input non valido
           content:
             application/json:
               schema:
@@ -70,43 +68,47 @@ paths:
 
   /users/{id}:
     get:
-      summary: Get user by ID
-      description: Returns a single user by ID
+      summary: Ottieni utente per ID
+      description: Restituisce un singolo utente tramite ID
       operationId: getUserById
-      tags:
-        - Users
+      tags: [Users]
       parameters:
         - name: id
           in: path
-          description: User ID
+          description: ID utente
           required: true
           schema:
             type: integer
             format: int64
       responses:
         '200':
-          description: Successful operation
+          description: Operazione riuscita
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserResponse'
+        '400':
+          description: ID utente non valido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '404':
-          description: User not found
+          description: Utente non trovato
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
     put:
-      summary: Update user
-      description: Updates an existing user by ID
+      summary: Aggiorna utente
+      description: Aggiorna un utente esistente tramite ID
       operationId: updateUser
-      tags:
-        - Users
+      tags: [Users]
       parameters:
         - name: id
           in: path
-          description: User ID
+          description: ID utente
           required: true
           schema:
             type: integer
@@ -119,57 +121,343 @@ paths:
               $ref: '#/components/schemas/UpdateUserRequest'
       responses:
         '200':
-          description: User updated successfully
+          description: Utente aggiornato con successo
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserResponse'
         '400':
-          description: Invalid input
+          description: Input non valido
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
-          description: User not found
+          description: Utente non trovato
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
     delete:
-      summary: Delete user
-      description: Deletes a user by ID
+      summary: Elimina utente
+      description: Elimina un utente tramite ID
       operationId: deleteUser
-      tags:
-        - Users
+      tags: [Users]
       parameters:
         - name: id
           in: path
-          description: User ID
+          description: ID utente
           required: true
           schema:
             type: integer
             format: int64
       responses:
         '204':
-          description: User deleted successfully
-        '404':
-          description: User not found
+          description: Utente eliminato con successo
+        '400':
+          description: ID utente non valido
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Utente non trovato
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{userCode}/roles:
+    get:
+      summary: Ottieni i ruoli di un utente
+      description: Restituisce tutti i ruoli assegnati a un utente (solo admin)
+      operationId: getUserRoles
+      tags: [Roles]
+      parameters:
+        - name: userCode
+          in: path
+          description: Codice univoco utente
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ruoli trovati
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRolesResponse'
+        '400':
+          description: Codice utente mancante o non valido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Utente non trovato
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+
+    post:
+      summary: Assegna un ruolo a un utente
+      description: Assegna un ruolo a un utente (solo admin)
+      operationId: assignRole
+      tags: [Roles]
+      parameters:
+        - name: userCode
+          in: path
+          description: Codice univoco utente
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRoleRequest'
+      responses:
+        '201':
+          description: Ruolo assegnato con successo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  userCode:
+                    type: string
+                  roleName:
+                    type: string
+        '200':
+          description: Ruolo già assegnato
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  userCode:
+                    type: string
+                  roleName:
+                    type: string
+        '400':
+          description: Input non valido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Utente non trovato
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+
+  /users/{userCode}/roles/{roleName}:
+    delete:
+      summary: Rimuovi un ruolo da un utente
+      description: Rimuove un ruolo assegnato a un utente (solo admin)
+      operationId: removeRole
+      tags: [Roles]
+      parameters:
+        - name: userCode
+          in: path
+          description: Codice univoco utente
+          required: true
+          schema:
+            type: string
+        - name: roleName
+          in: path
+          description: Nome del ruolo
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Ruolo rimosso con successo
+        '400':
+          description: Parametri mancanti o non validi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Assegnazione ruolo non trovata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+
+  /public/info:
+    get:
+      summary: Endpoint pubblico di info
+      description: Accesso aperto, nessuna autenticazione richiesta
+      operationId: publicInfo
+      tags: [Demo]
+      responses:
+        '200':
+          description: Info pubblica
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  access:
+                    type: string
+                  description:
+                    type: string
+
+  /demo/admin:
+    get:
+      summary: Dashboard admin
+      description: Accessibile solo con ruolo 'admin'
+      operationId: adminDashboard
+      tags: [Demo]
+      responses:
+        '200':
+          description: Accesso admin
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  access:
+                    type: string
+                  userCode:
+                    type: string
+                  description:
+                    type: string
+        '401':
+          description: Non autenticato o ruolo mancante
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+
+  /demo/moderator:
+    get:
+      summary: Pannello moderatore
+      description: Accessibile solo con ruolo 'moderator'
+      operationId: moderatorPanel
+      tags: [Demo]
+      responses:
+        '200':
+          description: Accesso moderatore
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  access:
+                    type: string
+                  userCode:
+                    type: string
+                  description:
+                    type: string
+        '401':
+          description: Non autenticato o ruolo mancante
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+
+  /demo/user:
+    get:
+      summary: Profilo utente
+      description: Accessibile solo con ruolo 'user'
+      operationId: userProfile
+      tags: [Demo]
+      responses:
+        '200':
+          description: Accesso utente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  access:
+                    type: string
+                  userCode:
+                    type: string
+                  description:
+                    type: string
+        '401':
+          description: Non autenticato o ruolo mancante
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+
+  /demo/management:
+    get:
+      summary: Console di management
+      description: Accessibile con ruolo 'admin' o 'moderator'
+      operationId: managementConsole
+      tags: [Demo]
+      responses:
+        '200':
+          description: Accesso management
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  access:
+                    type: string
+                  userCode:
+                    type: string
+                  description:
+                    type: string
+        '401':
+          description: Non autenticato o ruolo mancante
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
 
 components:
   schemas:
     CreateUserRequest:
       type: object
       required:
+        - code
         - firstName
         - lastName
         - dayOfBirth
       properties:
+        code:
+          type: string
+          example: "USR001"
         firstName:
           type: string
           minLength: 1
@@ -188,10 +476,14 @@ components:
     UpdateUserRequest:
       type: object
       required:
+        - code
         - firstName
         - lastName
         - dayOfBirth
       properties:
+        code:
+          type: string
+          example: "USR001"
         firstName:
           type: string
           minLength: 1
@@ -214,6 +506,9 @@ components:
           type: integer
           format: int64
           example: 1
+        code:
+          type: string
+          example: "USR001"
         firstName:
           type: string
           example: "John"
@@ -233,6 +528,27 @@ components:
           format: date-time
           example: "2026-01-22T10:30:00Z"
 
+    AssignRoleRequest:
+      type: object
+      required:
+        - roleName
+      properties:
+        roleName:
+          type: string
+          example: "admin"
+
+    UserRolesResponse:
+      type: object
+      properties:
+        userCode:
+          type: string
+          example: "USR001"
+        roles:
+          type: array
+          items:
+            type: string
+          example: ["admin", "user"]
+
     ErrorResponse:
       type: object
       properties:
@@ -247,6 +563,16 @@ components:
           format: date-time
           example: "2026-01-22T10:30:00Z"
 
+securitySchemes:
+  bearerAuth:
+    type: http
+    scheme: bearer
+    bearerFormat: JWT
+
 tags:
   - name: Users
-    description: User management operations
+    description: Operazioni di gestione utenti
+  - name: Roles
+    description: Gestione ruoli e assegnazioni
+  - name: Demo
+    description: Endpoints demo RBAC
