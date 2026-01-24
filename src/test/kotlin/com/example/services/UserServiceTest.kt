@@ -21,8 +21,7 @@ class UserServiceTest : StringSpec({
     val service = UserServiceImpl(repository)
 
     "createUser should validate and create user" {
-        val user = User(
-            firstName = "John",
+        val user = User(code = "test123", firstName = "John",
             lastName = "Doe",
             dayOfBirth = LocalDate.of(1990, 1, 15)
         )
@@ -38,8 +37,7 @@ class UserServiceTest : StringSpec({
 
     "createUser should reject blank first name" {
         shouldThrow<IllegalArgumentException> {
-            User(
-                firstName = "",
+            User(code = "test123", firstName = "",
                 lastName = "Doe",
                 dayOfBirth = LocalDate.of(1990, 1, 15)
             )
@@ -48,8 +46,7 @@ class UserServiceTest : StringSpec({
 
     "createUser should reject blank last name" {
         shouldThrow<IllegalArgumentException> {
-            User(
-                firstName = "John",
+            User(code = "test123", firstName = "John",
                 lastName = "  ",
                 dayOfBirth = LocalDate.of(1990, 1, 15)
             )
@@ -57,8 +54,7 @@ class UserServiceTest : StringSpec({
     }
 
     "createUser should reject first name longer than 100 characters" {
-        val user = User(
-            firstName = "a".repeat(101),
+        val user = User(code = "test123", firstName = "a".repeat(101),
             lastName = "Doe",
             dayOfBirth = LocalDate.of(1990, 1, 15)
         )
@@ -69,8 +65,7 @@ class UserServiceTest : StringSpec({
     }
 
     "createUser should reject last name longer than 100 characters" {
-        val user = User(
-            firstName = "John",
+        val user = User(code = "test123", firstName = "John",
             lastName = "a".repeat(101),
             dayOfBirth = LocalDate.of(1990, 1, 15)
         )
@@ -82,8 +77,7 @@ class UserServiceTest : StringSpec({
 
     "createUser should reject future date of birth" {
         shouldThrow<IllegalArgumentException> {
-            User(
-                firstName = "John",
+            User(code = "test123", firstName = "John",
                 lastName = "Doe",
                 dayOfBirth = LocalDate.now().plusDays(1)
             )
@@ -91,8 +85,7 @@ class UserServiceTest : StringSpec({
     }
 
     "createUser should reject date of birth before 1900" {
-        val user = User(
-            firstName = "John",
+        val user = User(code = "test123", firstName = "John",
             lastName = "Doe",
             dayOfBirth = LocalDate.of(1899, 12, 31)
         )
@@ -103,9 +96,7 @@ class UserServiceTest : StringSpec({
     }
 
     "getUserById should return user when exists" {
-        val user = User(
-            id = 1L,
-            firstName = "Jane",
+        val user = User(id = 1L, code = "test123", firstName = "Jane",
             lastName = "Smith",
             dayOfBirth = LocalDate.of(1985, 5, 20)
         )
@@ -128,8 +119,8 @@ class UserServiceTest : StringSpec({
 
     "getAllUsers should return all users" {
         val users = listOf(
-            User(id = 1L, firstName = "Alice", lastName = "Wonder", dayOfBirth = LocalDate.of(1992, 3, 10)),
-            User(id = 2L, firstName = "Bob", lastName = "Builder", dayOfBirth = LocalDate.of(1988, 7, 25))
+            User(id = 1L, code = "test123", firstName = "Alice", lastName = "Wonder", dayOfBirth = LocalDate.of(1992, 3, 10)),
+            User(id = 2L, code = "test123", firstName = "Bob", lastName = "Builder", dayOfBirth = LocalDate.of(1988, 7, 25))
         )
 
         coEvery { repository.findAll() } returns users
@@ -141,8 +132,7 @@ class UserServiceTest : StringSpec({
     }
 
     "updateUser should validate and update user" {
-        val user = User(
-            firstName = "Charles",
+        val user = User(code = "test123", firstName = "Charles",
             lastName = "Browning",
             dayOfBirth = LocalDate.of(1995, 11, 5)
         )
@@ -157,8 +147,7 @@ class UserServiceTest : StringSpec({
     }
 
     "updateUser should throw UserNotFoundException when not found" {
-        val user = User(
-            firstName = "Nobody",
+        val user = User(code = "test123", firstName = "Nobody",
             lastName = "Here",
             dayOfBirth = LocalDate.of(1990, 1, 1)
         )
@@ -171,8 +160,7 @@ class UserServiceTest : StringSpec({
     }
 
     "updateUser should validate user data" {
-        val user = User(
-            firstName = "a".repeat(101),
+        val user = User(code = "test123", firstName = "a".repeat(101),
             lastName = "Valid",
             dayOfBirth = LocalDate.of(1990, 1, 1)
         )
@@ -200,8 +188,8 @@ class UserServiceTest : StringSpec({
 
     "searchUsers should search by criteria" {
         val users = listOf(
-            User(id = 1L, firstName = "Emma", lastName = "Watson", dayOfBirth = LocalDate.of(1990, 4, 15)),
-            User(id = 2L, firstName = "Emily", lastName = "Stone", dayOfBirth = LocalDate.of(1988, 11, 6))
+            User(id = 1L, code = "test123", firstName = "Emma", lastName = "Watson", dayOfBirth = LocalDate.of(1990, 4, 15)),
+            User(id = 2L, code = "test123", firstName = "Emily", lastName = "Stone", dayOfBirth = LocalDate.of(1988, 11, 6))
         )
 
         coEvery { repository.search("Em", null) } returns users
@@ -212,3 +200,5 @@ class UserServiceTest : StringSpec({
         coVerify { repository.search("Em", null) }
     }
 })
+
+

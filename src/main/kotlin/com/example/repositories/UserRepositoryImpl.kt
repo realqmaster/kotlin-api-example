@@ -27,6 +27,7 @@ class UserRepositoryImpl : UserRepository {
      */
     private fun ResultRow.toUser() = User(
         id = this[UserTable.id].value,
+        code = this[UserTable.code],
         firstName = this[UserTable.firstName],
         lastName = this[UserTable.lastName],
         dayOfBirth = this[UserTable.dayOfBirth],
@@ -35,10 +36,11 @@ class UserRepositoryImpl : UserRepository {
     )
 
     override suspend fun create(user: User): User = dbQuery {
-        logger.debug("Creating user: firstName={}, lastName={}", user.firstName, user.lastName)
+        logger.debug("Creating user: code={}, firstName={}, lastName={}", user.code, user.firstName, user.lastName)
 
         val now = Instant.now()
         val insertedId = UserTable.insertAndGetId {
+            it[code] = user.code
             it[firstName] = user.firstName
             it[lastName] = user.lastName
             it[dayOfBirth] = user.dayOfBirth
@@ -46,7 +48,7 @@ class UserRepositoryImpl : UserRepository {
             it[updatedAt] = now
         }
 
-        logger.info("User created with id={}", insertedId.value)
+        logger.info("User created with id={}, code={}", insertedId.value, user.code)
 
         user.copy(
             id = insertedId.value,
@@ -97,6 +99,7 @@ class UserRepositoryImpl : UserRepository {
 
         val now = Instant.now()
         UserTable.update({ UserTable.id eq id }) {
+            it[code] = user.code
             it[firstName] = user.firstName
             it[lastName] = user.lastName
             it[dayOfBirth] = user.dayOfBirth

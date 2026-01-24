@@ -25,7 +25,7 @@ class UserRoutesTest : StringSpec({
     isolationMode = IsolationMode.InstancePerLeaf
 
     beforeTest {
-        DatabaseConfig.init()
+        DatabaseConfig.init(seedDatabase = false)
     }
 
     afterTest {
@@ -43,10 +43,9 @@ class UserRoutesTest : StringSpec({
                 }
             }
 
-            val response = client.post("/users") {
+            val response = client.post("/api/users") {
                 contentType(ContentType.Application.Json)
-                setBody(CreateUserRequest(
-                    firstName = "John",
+                setBody(CreateUserRequest(code = "test123", firstName = "John",
                     lastName = "Doe",
                     dayOfBirth = "1990-01-15"
                 ))
@@ -71,16 +70,15 @@ class UserRoutesTest : StringSpec({
                 }
             }
 
-            val created = client.post("/users") {
+            val created = client.post("/api/users") {
                 contentType(ContentType.Application.Json)
-                setBody(CreateUserRequest(
-                    firstName = "Jane",
+                setBody(CreateUserRequest(code = "test123", firstName = "Jane",
                     lastName = "Smith",
                     dayOfBirth = "1985-05-20"
                 ))
             }.body<UserResponse>()
 
-            val response = client.get("/users/${created.id}")
+            val response = client.get("/api/users/${created.id}")
 
             response.status shouldBe HttpStatusCode.OK
             val user = response.body<UserResponse>()
@@ -100,15 +98,14 @@ class UserRoutesTest : StringSpec({
                 }
             }
 
-            val created = client.post("/users") {
+            val created = client.post("/api/users") {
                 contentType(ContentType.Application.Json)
-                setBody(CreateUserRequest("Charlie", "Brown", "1995-11-05"))
+                setBody(CreateUserRequest("charlie123", "Charlie", "Brown", "1995-11-05"))
             }.body<UserResponse>()
 
-            val response = client.put("/users/${created.id}") {
+            val response = client.put("/api/users/${created.id}") {
                 contentType(ContentType.Application.Json)
-                setBody(UpdateUserRequest(
-                    firstName = "Charles",
+                setBody(UpdateUserRequest(code = "test123", firstName = "Charles",
                     lastName = "Browning",
                     dayOfBirth = "1995-11-05"
                 ))
@@ -131,16 +128,19 @@ class UserRoutesTest : StringSpec({
                 }
             }
 
-            val created = client.post("/users") {
+            val created = client.post("/api/users") {
                 contentType(ContentType.Application.Json)
-                setBody(CreateUserRequest("David", "Delete", "1987-09-14"))
+                setBody(CreateUserRequest("david123", "David", "Delete", "1987-09-14"))
             }.body<UserResponse>()
 
-            val deleteResponse = client.delete("/users/${created.id}")
+            val deleteResponse = client.delete("/api/users/${created.id}")
             deleteResponse.status shouldBe HttpStatusCode.NoContent
 
-            val getResponse = client.get("/users/${created.id}")
+            val getResponse = client.get("/api/users/${created.id}")
             getResponse.status shouldBe HttpStatusCode.NotFound
         }
     }
 })
+
+
+

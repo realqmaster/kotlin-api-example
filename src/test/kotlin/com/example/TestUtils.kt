@@ -1,8 +1,11 @@
 package com.example
 
 import com.example.di.appModule
+import com.example.plugins.configureAuthentication
 import com.example.plugins.configureErrorHandling
 import com.example.plugins.configureSerialization
+import com.example.routes.demoRoutes
+import com.example.routes.roleRoutes
 import com.example.routes.userRoutes
 import io.ktor.server.application.*
 import io.ktor.server.routing.*
@@ -22,6 +25,13 @@ fun Application.configureTestApplication() {
         }
     }
     configureSerialization()
+    configureAuthentication()
     configureErrorHandling()
-    routing { userRoutes() }
+    routing {
+        userRoutes()
+        roleRoutes()
+        demoRoutes()
+    }
 }
+
+

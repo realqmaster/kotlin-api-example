@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class CreateUserRequest(
+    val code: String,
     val firstName: String,
     val lastName: String,
     val dayOfBirth: String // ISO 8601 format: yyyy-MM-dd
@@ -17,6 +18,7 @@ data class CreateUserRequest(
  */
 @Serializable
 data class UpdateUserRequest(
+    val code: String,
     val firstName: String,
     val lastName: String,
     val dayOfBirth: String // ISO 8601 format: yyyy-MM-dd
@@ -28,6 +30,7 @@ data class UpdateUserRequest(
 @Serializable
 data class UserResponse(
     val id: Long,
+    val code: String,
     val firstName: String,
     val lastName: String,
     val dayOfBirth: String, // ISO 8601 format: yyyy-MM-dd

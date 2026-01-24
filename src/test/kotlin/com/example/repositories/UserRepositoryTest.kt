@@ -18,7 +18,7 @@ class UserRepositoryTest : StringSpec({
     val repository = UserRepositoryImpl()
 
     beforeTest {
-        DatabaseConfig.init()
+        DatabaseConfig.init(seedDatabase = false)
     }
 
     afterTest {
@@ -26,8 +26,7 @@ class UserRepositoryTest : StringSpec({
     }
 
     "create should insert user and return with generated id" {
-        val user = User(
-            firstName = "John",
+        val user = User(code = "create-test", firstName = "John",
             lastName = "Doe",
             dayOfBirth = LocalDate.of(1990, 1, 15)
         )
@@ -43,8 +42,7 @@ class UserRepositoryTest : StringSpec({
     }
 
     "findById should return user when exists" {
-        val user = User(
-            firstName = "Jane",
+        val user = User(code = "findbyid-test", firstName = "Jane",
             lastName = "Smith",
             dayOfBirth = LocalDate.of(1985, 5, 20)
         )
@@ -65,8 +63,8 @@ class UserRepositoryTest : StringSpec({
     }
 
     "findAll should return all users" {
-        val user1 = User(firstName = "Alice", lastName = "Wonder", dayOfBirth = LocalDate.of(1992, 3, 10))
-        val user2 = User(firstName = "Bob", lastName = "Builder", dayOfBirth = LocalDate.of(1988, 7, 25))
+        val user1 = User(code = "findall-alice", firstName = "Alice", lastName = "Wonder", dayOfBirth = LocalDate.of(1992, 3, 10))
+        val user2 = User(code = "findall-bob", firstName = "Bob", lastName = "Builder", dayOfBirth = LocalDate.of(1988, 7, 25))
 
         repository.create(user1)
         repository.create(user2)
@@ -84,7 +82,7 @@ class UserRepositoryTest : StringSpec({
     }
 
     "update should modify existing user" {
-        val user = User(firstName = "Charlie", lastName = "Brown", dayOfBirth = LocalDate.of(1995, 11, 5))
+        val user = User(code = "update-test", firstName = "Charlie", lastName = "Brown", dayOfBirth = LocalDate.of(1995, 11, 5))
         val created = repository.create(user)
 
         // Wait to ensure updatedAt will be different
@@ -106,7 +104,7 @@ class UserRepositoryTest : StringSpec({
     }
 
     "update should return null when user does not exist" {
-        val user = User(firstName = "Nobody", lastName = "Here", dayOfBirth = LocalDate.of(1990, 1, 1))
+        val user = User(code = "update-null-test", firstName = "Nobody", lastName = "Here", dayOfBirth = LocalDate.of(1990, 1, 1))
 
         val updated = repository.update(999L, user)
 
@@ -114,7 +112,7 @@ class UserRepositoryTest : StringSpec({
     }
 
     "delete should remove user when exists" {
-        val user = User(firstName = "David", lastName = "Delete", dayOfBirth = LocalDate.of(1987, 9, 14))
+        val user = User(code = "delete-test", firstName = "David", lastName = "Delete", dayOfBirth = LocalDate.of(1987, 9, 14))
         val created = repository.create(user)
 
         val deleted = repository.delete(created.id!!)
@@ -130,9 +128,9 @@ class UserRepositoryTest : StringSpec({
     }
 
     "search should find users by firstName" {
-        repository.create(User(firstName = "Emma", lastName = "Watson", dayOfBirth = LocalDate.of(1990, 4, 15)))
-        repository.create(User(firstName = "Emily", lastName = "Stone", dayOfBirth = LocalDate.of(1988, 11, 6)))
-        repository.create(User(firstName = "John", lastName = "Doe", dayOfBirth = LocalDate.of(1985, 1, 20)))
+        repository.create(User(code = "search-emma", firstName = "Emma", lastName = "Watson", dayOfBirth = LocalDate.of(1990, 4, 15)))
+        repository.create(User(code = "search-emily", firstName = "Emily", lastName = "Stone", dayOfBirth = LocalDate.of(1988, 11, 6)))
+        repository.create(User(code = "search-john", firstName = "John", lastName = "Doe", dayOfBirth = LocalDate.of(1985, 1, 20)))
 
         val results = repository.search(firstName = "Em")
 
@@ -141,9 +139,9 @@ class UserRepositoryTest : StringSpec({
     }
 
     "search should find users by lastName" {
-        repository.create(User(firstName = "Alice", lastName = "Johnson", dayOfBirth = LocalDate.of(1992, 2, 28)))
-        repository.create(User(firstName = "Bob", lastName = "Jones", dayOfBirth = LocalDate.of(1989, 8, 12)))
-        repository.create(User(firstName = "Charlie", lastName = "Smith", dayOfBirth = LocalDate.of(1991, 5, 9)))
+        repository.create(User(code = "search-alice", firstName = "Alice", lastName = "Johnson", dayOfBirth = LocalDate.of(1992, 2, 28)))
+        repository.create(User(code = "search-bob", firstName = "Bob", lastName = "Jones", dayOfBirth = LocalDate.of(1989, 8, 12)))
+        repository.create(User(code = "search-charlie", firstName = "Charlie", lastName = "Smith", dayOfBirth = LocalDate.of(1991, 5, 9)))
 
         val results = repository.search(lastName = "Jo")
 
@@ -152,9 +150,9 @@ class UserRepositoryTest : StringSpec({
     }
 
     "search should find users by both firstName and lastName" {
-        repository.create(User(firstName = "Michael", lastName = "Jordan", dayOfBirth = LocalDate.of(1963, 2, 17)))
-        repository.create(User(firstName = "Michael", lastName = "Jackson", dayOfBirth = LocalDate.of(1958, 8, 29)))
-        repository.create(User(firstName = "Mike", lastName = "Tyson", dayOfBirth = LocalDate.of(1966, 6, 30)))
+        repository.create(User(code = "search-mjordan", firstName = "Michael", lastName = "Jordan", dayOfBirth = LocalDate.of(1963, 2, 17)))
+        repository.create(User(code = "search-mjackson", firstName = "Michael", lastName = "Jackson", dayOfBirth = LocalDate.of(1958, 8, 29)))
+        repository.create(User(code = "search-mtyson", firstName = "Mike", lastName = "Tyson", dayOfBirth = LocalDate.of(1966, 6, 30)))
 
         val results = repository.search(firstName = "Michael", lastName = "J")
 
@@ -163,11 +161,13 @@ class UserRepositoryTest : StringSpec({
     }
 
     "search should return all users when no filters provided" {
-        repository.create(User(firstName = "Test1", lastName = "User1", dayOfBirth = LocalDate.of(1990, 1, 1)))
-        repository.create(User(firstName = "Test2", lastName = "User2", dayOfBirth = LocalDate.of(1991, 2, 2)))
+        repository.create(User(code = "search-test1", firstName = "Test1", lastName = "User1", dayOfBirth = LocalDate.of(1990, 1, 1)))
+        repository.create(User(code = "search-test2", firstName = "Test2", lastName = "User2", dayOfBirth = LocalDate.of(1991, 2, 2)))
 
         val results = repository.search()
 
         results shouldHaveSize 2
     }
 })
+
+

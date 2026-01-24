@@ -1,6 +1,8 @@
 package com.example.plugins
 
 import com.example.dto.ErrorResponse
+import com.example.exceptions.ForbiddenException
+import com.example.exceptions.UnauthorizedException
 import com.example.exceptions.UserNotFoundException
 import com.example.exceptions.ValidationException
 import io.ktor.http.*
@@ -17,6 +19,30 @@ fun Application.configureErrorHandling() {
     val logger = LoggerFactory.getLogger("ErrorHandling")
 
     pluginOrNull(StatusPages) ?: install(StatusPages) {
+        exception<UnauthorizedException> { call, cause ->
+            logger.warn("Unauthorized access attempt: {}", cause.message)
+            call.respond(
+                HttpStatusCode.Unauthorized,
+                ErrorResponse(
+                    error = "Unauthorized",
+                    message = cause.message ?: "Authentication required",
+                    timestamp = Instant.now().toString()
+                )
+            )
+        }
+
+        exception<ForbiddenException> { call, cause ->
+            logger.warn("Forbidden access attempt: {}", cause.message)
+            call.respond(
+                HttpStatusCode.Forbidden,
+                ErrorResponse(
+                    error = "Forbidden",
+                    message = cause.message ?: "Insufficient permissions",
+                    timestamp = Instant.now().toString()
+                )
+            )
+        }
+
         exception<UserNotFoundException> { call, cause ->
             logger.warn("User not found: {}", cause.message)
             call.respond(

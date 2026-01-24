@@ -27,6 +27,7 @@ fun Route.userRoutes() {
             val request = call.receive<CreateUserRequest>()
 
             val user = User(
+                code = request.code,
                 firstName = request.firstName,
                 lastName = request.lastName,
                 dayOfBirth = LocalDate.parse(request.dayOfBirth)
@@ -67,6 +68,7 @@ fun Route.userRoutes() {
             val request = call.receive<UpdateUserRequest>()
 
             val user = User(
+                code = request.code,
                 firstName = request.firstName,
                 lastName = request.lastName,
                 dayOfBirth = LocalDate.parse(request.dayOfBirth)
@@ -92,6 +94,7 @@ fun Route.userRoutes() {
  */
 private fun User.toResponse() = UserResponse(
     id = id!!,
+    code = code,
     firstName = firstName,
     lastName = lastName,
     dayOfBirth = dayOfBirth.toString(),

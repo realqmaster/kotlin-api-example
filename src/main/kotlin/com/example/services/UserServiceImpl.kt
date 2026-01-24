@@ -18,6 +18,14 @@ class UserServiceImpl(private val repository: UserRepository) : UserService {
      * Validate user data.
      */
     private fun validateUser(user: User) {
+        if (user.code.isBlank()) {
+            throw ValidationException("User code is required and cannot be blank")
+        }
+
+        if (user.code.length > 50) {
+            throw ValidationException("User code cannot exceed 50 characters")
+        }
+
         if (user.firstName.isBlank()) {
             throw ValidationException("First name is required and cannot be blank")
         }
@@ -44,12 +52,12 @@ class UserServiceImpl(private val repository: UserRepository) : UserService {
     }
 
     override suspend fun createUser(user: User): User {
-        logger.info("Creating user: firstName={}, lastName={}", user.firstName, user.lastName)
+        logger.info("Creating user: code={}, firstName={}, lastName={}", user.code, user.firstName, user.lastName)
 
         validateUser(user)
 
         return repository.create(user).also {
-            logger.info("User created successfully with id={}", it.id)
+            logger.info("User created successfully with id={}, code={}", it.id, it.code)
         }
     }
 

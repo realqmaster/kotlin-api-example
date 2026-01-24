@@ -24,7 +24,7 @@ class UserE2ETest : StringSpec({
     isolationMode = IsolationMode.InstancePerLeaf
 
     beforeTest {
-        DatabaseConfig.init()
+        DatabaseConfig.init(seedDatabase = false)
     }
 
     afterTest {
@@ -43,9 +43,10 @@ class UserE2ETest : StringSpec({
             }
 
             // Create a new user
-            val createResponse = client.post("/users") {
+            val createResponse = client.post("/api/users") {
                 contentType(ContentType.Application.Json)
                 setBody(CreateUserRequest(
+                    code = "john123",
                     firstName = "John",
                     lastName = "Doe",
                     dayOfBirth = "1990-01-15"
@@ -58,15 +59,15 @@ class UserE2ETest : StringSpec({
             val userId = createdUser.id
 
             // Read the created user
-            val readResponse = client.get("/users/$userId")
+            val readResponse = client.get("/api/users/$userId")
             readResponse.status shouldBe HttpStatusCode.OK
 
             // Delete the user
-            val deleteResponse = client.delete("/users/$userId")
+            val deleteResponse = client.delete("/api/users/$userId")
             deleteResponse.status shouldBe HttpStatusCode.NoContent
 
             // Verify user is deleted
-            val notFoundResponse = client.get("/users/$userId")
+            val notFoundResponse = client.get("/api/users/$userId")
             notFoundResponse.status shouldBe HttpStatusCode.NotFound
         }
     }
@@ -82,9 +83,10 @@ class UserE2ETest : StringSpec({
             }
 
             // Missing required field
-            val missingFieldResponse = client.post("/users") {
+            val missingFieldResponse = client.post("/api/users") {
                 contentType(ContentType.Application.Json)
                 setBody(CreateUserRequest(
+                    code = "empty123",
                     firstName = "",
                     lastName = "Doe",
                     dayOfBirth = "1990-01-15"
@@ -95,3 +97,5 @@ class UserE2ETest : StringSpec({
         }
     }
 })
+
+

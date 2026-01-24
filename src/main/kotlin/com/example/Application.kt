@@ -39,6 +39,7 @@ fun Application.module() {
     // Install plugins
     configureSerialization()
     configureMonitoring()
+    configureAuthentication()
     configureErrorHandling()
     configureOpenAPI()
     configureRouting()

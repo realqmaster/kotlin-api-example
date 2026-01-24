@@ -12,8 +12,7 @@ import java.time.LocalDate
 class UserTest : StringSpec({
 
     "User should be created with valid data" {
-        val user = User(
-            firstName = "John",
+        val user = User(code = "test123", firstName = "John",
             lastName = "Doe",
             dayOfBirth = LocalDate.of(1990, 1, 15)
         )
@@ -28,8 +27,7 @@ class UserTest : StringSpec({
 
     "User should reject blank first name" {
         shouldThrow<IllegalArgumentException> {
-            User(
-                firstName = "",
+            User(code = "test123", firstName = "",
                 lastName = "Doe",
                 dayOfBirth = LocalDate.of(1990, 1, 15)
             )
@@ -38,8 +36,7 @@ class UserTest : StringSpec({
 
     "User should reject blank last name" {
         shouldThrow<IllegalArgumentException> {
-            User(
-                firstName = "John",
+            User(code = "test123", firstName = "John",
                 lastName = "  ",
                 dayOfBirth = LocalDate.of(1990, 1, 15)
             )
@@ -48,8 +45,7 @@ class UserTest : StringSpec({
 
     "User should reject future date of birth" {
         shouldThrow<IllegalArgumentException> {
-            User(
-                firstName = "John",
+            User(code = "test123", firstName = "John",
                 lastName = "Doe",
                 dayOfBirth = LocalDate.now().plusDays(1)
             )
@@ -57,8 +53,7 @@ class UserTest : StringSpec({
     }
 
     "User should accept today as date of birth" {
-        val user = User(
-            firstName = "John",
+        val user = User(code = "test123", firstName = "John",
             lastName = "Doe",
             dayOfBirth = LocalDate.now()
         )
@@ -67,9 +62,7 @@ class UserTest : StringSpec({
     }
 
     "User with id should be valid" {
-        val user = User(
-            id = 1L,
-            firstName = "Jane",
+        val user = User(id = 1L, code = "test123", firstName = "Jane",
             lastName = "Smith",
             dayOfBirth = LocalDate.of(1985, 5, 20)
         )
@@ -78,3 +71,5 @@ class UserTest : StringSpec({
         user.firstName shouldBe "Jane"
     }
 })
+
+
