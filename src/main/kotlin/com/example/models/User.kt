@@ -24,9 +24,9 @@ data class User(
     val updatedAt: Instant = Instant.now()
 ) {
     init {
-        if (code.isBlank()) throw IllegalArgumentException("Code cannot be blank")
-        if (firstName.isBlank()) throw IllegalArgumentException("First name cannot be blank")
-        if (lastName.isBlank()) throw IllegalArgumentException("Last name cannot be blank")
-        if (dayOfBirth.isAfter(LocalDate.now())) throw IllegalArgumentException("Date of birth cannot be in the future")
+        require(code.isNotBlank()) { "Code cannot be blank" }
+        require(firstName.isNotBlank()) { "First name cannot be blank" }
+        require(lastName.isNotBlank()) { "Last name cannot be blank" }
+        require(!dayOfBirth.isAfter(LocalDate.now())) { "Date of birth cannot be in the future" }
     }
 }

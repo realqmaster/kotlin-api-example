@@ -58,7 +58,7 @@ object DatabaseConfig {
         val today = LocalDate.now()
 
         // Create sample users
-        val adminUserId = UserTable.insert {
+        UserTable.insert {
             it[code] = "admin123"
             it[firstName] = "Admin"
             it[lastName] = "User"
@@ -67,7 +67,7 @@ object DatabaseConfig {
             it[updatedAt] = now
         } get UserTable.id
 
-        val moderatorUserId = UserTable.insert {
+        UserTable.insert {
             it[code] = "mod456"
             it[firstName] = "Moderator"
             it[lastName] = "User"
@@ -76,7 +76,7 @@ object DatabaseConfig {
             it[updatedAt] = now
         } get UserTable.id
 
-        val regularUserId = UserTable.insert {
+        UserTable.insert {
             it[code] = "user789"
             it[firstName] = "Regular"
             it[lastName] = "User"

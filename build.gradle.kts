@@ -13,8 +13,17 @@ repositories {
 }
 
 dependencies {
-    // Ktor Server
+    // Version numbers
     val ktorVersion = "2.3.7"
+    val koinVersion = "3.5.3"
+    val exposedVersion = "0.46.0"
+    val h2Version = "2.2.224"
+    val logbackVersion = "1.4.14"
+    val slf4jVersion = "2.0.9"
+    val kotestVersion = "5.8.0"
+    val mockkVersion = "1.13.8"
+
+    // Ktor Server
     implementation("io.ktor:ktor-server-core:$ktorVersion")
     implementation("io.ktor:ktor-server-netty:$ktorVersion")
     implementation("io.ktor:ktor-server-content-negotiation:$ktorVersion")
@@ -26,24 +35,21 @@ dependencies {
     implementation("io.ktor:ktor-server-swagger:$ktorVersion")
 
     // Koin Dependency Injection
-    val koinVersion = "3.5.3"
     implementation("io.insert-koin:koin-ktor:$koinVersion")
     implementation("io.insert-koin:koin-logger-slf4j:$koinVersion")
     
     // Database
-    val exposedVersion = "0.46.0"
     implementation("org.jetbrains.exposed:exposed-core:$exposedVersion")
     implementation("org.jetbrains.exposed:exposed-dao:$exposedVersion")
     implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
     implementation("org.jetbrains.exposed:exposed-java-time:$exposedVersion")
-    implementation("com.h2database:h2:2.2.224")
-    
+    implementation("com.h2database:h2:$h2Version")
+
     // Logging
-    implementation("ch.qos.logback:logback-classic:1.4.14")
-    implementation("org.slf4j:slf4j-api:2.0.9")
-    
+    implementation("ch.qos.logback:logback-classic:$logbackVersion")
+    implementation("org.slf4j:slf4j-api:$slf4jVersion")
+
     // Testing
-    val kotestVersion = "5.8.0"
     testImplementation("io.kotest:kotest-runner-junit5:$kotestVersion")
     testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
     testImplementation("io.kotest:kotest-property:$kotestVersion")
@@ -51,7 +57,7 @@ dependencies {
     testImplementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
     testImplementation("io.insert-koin:koin-test:$koinVersion")
     testImplementation("io.insert-koin:koin-test-junit5:$koinVersion")
-    testImplementation("io.mockk:mockk:1.13.8")
+    testImplementation("io.mockk:mockk:$mockkVersion")
 }
 
 application {
